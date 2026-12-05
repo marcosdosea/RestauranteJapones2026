@@ -12,5 +12,6 @@ namespace Core.Service
         IEnumerable<Pedido> GetByAtendimento(int idAtendimento);
         IEnumerable<Pedido> GetByStatus(string status);
         bool AtendimentoPodeReceberPedidos(int idAtendimento);
+        IEnumerable<Atendimento> GetAtendimentosDisponiveis(int? idAtendimentoAtual = null);
     }
 }

@@ -1,0 +1,41 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+@{
+    ViewData["Title"] = "Excluir Pedido";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white py-3">
+                <h4 class="mb-0">Confirmar exclusão</h4>
+            </div>
+            <div class="card-body">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                <p class="mb-3">Tens a certeza de que pretendes excluir este pedido?</p>
+
+                <dl class="row mb-0 bg-light p-3 rounded">
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Mesa)</dt>
+                    <dd class="col-sm-7 fw-semibold">@Model.Mesa</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.NomeGarcom)</dt>
+                    <dd class="col-sm-7">@Model.NomeGarcom</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.DataHoraSolicitacao)</dt>
+                    <dd class="col-sm-7">@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Status)</dt>
+                    <dd class="col-sm-7">@Model.StatusTexto</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white">
+                <form asp-action="Delete" method="post" class="d-flex justify-content-between">
+                    <input type="hidden" asp-for="Id" />
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-danger px-4">Excluir</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -25,6 +25,7 @@ namespace RestauranteWeb
             builder.Services.AddTransient<ITipoFuncionario, TipoFuncionarioService>();
             builder.Services.AddTransient<IFuncionarioService, FuncionarioService>();
             builder.Services.AddTransient<IMesaService, MesaService>();
+            builder.Services.AddTransient<IPedidoService, PedidoService>();
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

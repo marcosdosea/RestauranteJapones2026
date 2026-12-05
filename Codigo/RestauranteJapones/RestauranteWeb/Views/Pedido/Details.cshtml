@@ -1,0 +1,37 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+@{
+    ViewData["Title"] = "Detalhes do Pedido";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0">Detalhes do Pedido</h4>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Mesa)</dt>
+                    <dd class="col-sm-7 fw-semibold">@Model.Mesa</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.NomeGarcom)</dt>
+                    <dd class="col-sm-7">@Model.NomeGarcom</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.DataHoraSolicitacao)</dt>
+                    <dd class="col-sm-7">@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.DaaHoraAtendimento)</dt>
+                    <dd class="col-sm-7">@Model.DaaHoraAtendimento.ToString("dd/MM/yyyy HH:mm")</dd>
+
+                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Status)</dt>
+                    <dd class="col-sm-7">@Model.StatusTexto</dd>
+                </dl>
+            </div>
+            <div class="card-footer bg-white d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+            </div>
+        </div>
+    </div>
+</div>

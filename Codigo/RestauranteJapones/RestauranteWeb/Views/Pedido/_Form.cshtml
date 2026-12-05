@@ -1,0 +1,39 @@
+@model RestauranteWeb.Models.PedidoViewModel
+
+<div class="mb-3">
+    <label asp-for="IdAtendimento" class="form-label"></label>
+    <select asp-for="IdAtendimento" asp-items="ViewBag.IdAtendimento" class="form-select">
+        <option value="">-- Selecione um atendimento iniciado --</option>
+    </select>
+    <span asp-validation-for="IdAtendimento" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="IdGarcom" class="form-label"></label>
+    <select asp-for="IdGarcom" asp-items="ViewBag.IdGarcom" class="form-select">
+        <option value="">-- Selecione um garçom --</option>
+    </select>
+    <span asp-validation-for="IdGarcom" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DataHoraSolicitacao" class="form-label"></label>
+    <input asp-for="DataHoraSolicitacao" class="form-control" type="datetime-local" />
+    <span asp-validation-for="DataHoraSolicitacao" class="text-danger small"></span>
+</div>
+
+<div class="mb-3">
+    <label asp-for="DaaHoraAtendimento" class="form-label"></label>
+    <input asp-for="DaaHoraAtendimento" class="form-control" type="datetime-local" />
+    <span asp-validation-for="DaaHoraAtendimento" class="text-danger small"></span>
+</div>
+
+<div class="mb-4">
+    <label asp-for="Status" class="form-label"></label>
+    <select asp-for="Status" class="form-select">
+        <option value="S">Solicitado</option>
+        <option value="A">Atendido</option>
+        <option value="C">Cancelado</option>
+    </select>
+    <span asp-validation-for="Status" class="text-danger small"></span>
+</div>
