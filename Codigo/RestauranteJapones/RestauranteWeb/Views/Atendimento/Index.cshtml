@@ -1,0 +1,43 @@
+@model IEnumerable<RestauranteWeb.Models.AtendimentoViewModel>
+@{
+    ViewData["Title"] = "Atendimentos ativos";
+}
+
+<header class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Atendimentos ativos</h1>
+    <a asp-controller="Mesa" asp-action="Index" class="btn btn-primary">Iniciar em uma mesa</a>
+</header>
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Não há atendimentos iniciados no momento.</div>
+}
+else
+{
+    <section class="table-responsive" aria-labelledby="titulo-atendimentos">
+        <h2 id="titulo-atendimentos" class="visually-hidden">Lista de atendimentos ativos</h2>
+        <table class="table table-striped align-middle">
+            <thead><tr><th>Mesa</th><th>Início</th><th>Pedidos</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var atendimento in Model)
+            {
+                <tr>
+                    <td>@atendimento.Mesa</td>
+                    <td>@atendimento.DataHoraInicio.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@atendimento.Pedidos.Count</td>
+                    <td><a asp-action="Details" asp-route-id="@atendimento.Id" class="btn btn-sm btn-outline-primary">Abrir atendimento</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </section>
+}

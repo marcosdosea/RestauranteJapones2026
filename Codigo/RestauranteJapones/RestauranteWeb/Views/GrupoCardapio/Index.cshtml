@@ -4,7 +4,9 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<header>
+    <h1>Grupos do cardápio</h1>
+</header>
 
 @if (TempData["ErrorMessage"] != null)
 {
@@ -13,9 +15,11 @@
     </div>
 }
 
-<p>
+<nav aria-label="Ações de grupos do cardápio">
     <a asp-action="Create">Create New</a>
-</p>
+</nav>
+<section aria-labelledby="titulo-lista-grupos">
+<h2 id="titulo-lista-grupos" class="visually-hidden">Lista de grupos do cardápio</h2>
 <table class="table">
     <thead>
         <tr>
@@ -41,3 +45,4 @@
         }
     </tbody>
 </table>
+</section>

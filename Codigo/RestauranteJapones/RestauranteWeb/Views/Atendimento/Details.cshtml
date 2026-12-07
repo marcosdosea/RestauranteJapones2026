@@ -1,0 +1,101 @@
+@model RestauranteWeb.Models.AtendimentoViewModel
+@{
+    ViewData["Title"] = "Atendimento";
+}
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<header class="d-flex justify-content-between align-items-center mb-3">
+    <section>
+        <h1>Atendimento — Mesa @Model.Mesa</h1>
+        <p class="text-muted mb-0">Iniciado em @Model.DataHoraInicio.ToString("dd/MM/yyyy HH:mm")</p>
+    </section>
+    <span class="badge text-bg-success">@Model.StatusTexto</span>
+</header>
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+<section class="card shadow-sm border-0 mb-4" aria-labelledby="titulo-adicionar-pedido">
+    <h2 id="titulo-adicionar-pedido" class="card-header h5">Adicionar pedido</h2>
+    <div class="card-body">
+        <form asp-action="AdicionarPedido" asp-route-id="@Model.Id" method="post">
+            <fieldset class="row mb-3">
+                <legend class="visually-hidden">Responsável pelo pedido</legend>
+                <section class="col-md-5">
+                    <label asp-for="IdGarcom" class="form-label">Garçom</label>
+                    <select asp-for="IdGarcom" asp-items="ViewBag.IdGarcom" class="form-select">
+                        <option value="">Selecione...</option>
+                    </select>
+                    <span asp-validation-for="IdGarcom" class="text-danger"></span>
+                </section>
+            </fieldset>
+            <section class="table-responsive" aria-labelledby="titulo-itens-pedido">
+                <h3 id="titulo-itens-pedido" class="visually-hidden">Itens do pedido</h3>
+                <table class="table align-middle">
+                    <thead><tr><th>Item</th><th>Preço</th><th style="width: 180px">Quantidade</th></tr></thead>
+                    <tbody>
+                    @for (var index = 0; index < Model.Itens.Count; index++)
+                    {
+                        <tr>
+                            <td>
+                                @Model.Itens[index].Nome
+                                <input asp-for="Itens[index].IdItemCardapio" type="hidden" />
+                            </td>
+                            <td>@Model.Itens[index].Preco?.ToString("C")</td>
+                            <td><input asp-for="Itens[index].Quantidade" class="form-control" min="0" step="0.01" /></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </section>
+            <button type="submit" class="btn btn-primary">Registrar pedido</button>
+        </form>
+    </div>
+</section>
+
+<section aria-labelledby="titulo-pedidos-registrados">
+<h2 id="titulo-pedidos-registrados" class="h4">Pedidos registrados</h2>
+@if (!Model.Pedidos.Any())
+{
+    <p class="text-muted">Nenhum pedido registrado neste atendimento.</p>
+}
+else
+{
+    @foreach (var pedido in Model.Pedidos.OrderByDescending(item => item.DataHoraSolicitacao))
+    {
+        <article class="card mb-3">
+            <header class="card-header d-flex justify-content-between">
+                <span>Pedido #@pedido.Id — @pedido.NomeGarcom</span>
+                <span>@pedido.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</span>
+            </header>
+            <ul class="list-group list-group-flush">
+                @foreach (var item in pedido.Itens)
+                {
+                    <li class="list-group-item">@item.Quantidade.ToString("0.##") × @item.Nome</li>
+                }
+            </ul>
+        </article>
+    }
+}
+</section>
+
+<nav class="d-flex gap-2" aria-label="Ações do atendimento">
+    <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+    <form asp-action="Finalizar" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-success">Finalizar atendimento</button>
+    </form>
+    <form asp-action="Cancelar" asp-route-id="@Model.Id" method="post">
+        <button type="submit" class="btn btn-outline-danger">Cancelar atendimento</button>
+    </form>
+</nav>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -4,11 +4,15 @@
     ViewData["Title"] = "Tipos de Funcionário";
 }
 
-<h1>Tipos de Funcionário</h1>
+<header>
+    <h1>Tipos de Funcionário</h1>
+</header>
 
-<p>
+<nav aria-label="Ações de tipos de funcionário">
     <a asp-action="Create">Novo tipo de funcionário</a>
-</p>
+</nav>
+<section aria-labelledby="titulo-lista-tipos-funcionario">
+<h2 id="titulo-lista-tipos-funcionario" class="visually-hidden">Lista de tipos de funcionário</h2>
 <table class="table">
     <thead>
         <tr>
@@ -30,3 +34,4 @@
 }
     </tbody>
 </table>
+</section>
