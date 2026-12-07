@@ -59,6 +59,14 @@ namespace RestauranteWeb.Controllers
                 funcionarioService.Create(funcionario);
                 return RedirectToAction(nameof(Index));
             }
+
+            // Debug: Log dos erros de validação
+            var errors = ModelState.Values.SelectMany(v => v.Errors);
+            foreach (var error in errors)
+            {
+                System.Diagnostics.Debug.WriteLine($"Erro de validação: {error.ErrorMessage}");
+            }
+
             CarregarListas(funcionarioViewModel);
             return View(funcionarioViewModel);
         }
@@ -109,7 +117,7 @@ namespace RestauranteWeb.Controllers
         {
             ViewBag.Restaurantes = new SelectList(restauranteService.GetAll(), "Id", "Nome",
                                                   funcionarioViewModel.IdRestaurante);
-            ViewBag.TiposFuncionario = new SelectList(tipoFuncionarioService.GetAll(), "Id", "Nome",
+            ViewBag.TipoFuncionarios = new SelectList(tipoFuncionarioService.GetAll(), "Id", "Nome",
                                                       funcionarioViewModel.IdTipoFuncionario);
         }
     }

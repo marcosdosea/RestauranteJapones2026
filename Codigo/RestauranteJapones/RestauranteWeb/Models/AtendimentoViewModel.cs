@@ -14,6 +14,10 @@ namespace RestauranteWeb.Models
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm}")]
         public DateTime DataHoraInicio { get; set; }
 
+        [DisplayName("Fim")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm}")]
+        public DateTime? DataHoraFim { get; set; }
+
         public string Status { get; set; } = "I";
         public string StatusTexto => Status switch
         {
@@ -23,7 +27,15 @@ namespace RestauranteWeb.Models
             _ => Status
         };
 
+        [DisplayName("Total da Conta")]
         public decimal Total { get; set; }
+
+        [DisplayName("Total Pago")]
+        public decimal TotalPago { get; set; }
+
+        [DisplayName("Saldo Restante")]
+        public decimal SaldoRestante => Math.Max(0m, Total - TotalPago);
+
         public List<AtendimentoPedidoViewModel> Pedidos { get; set; } = new();
         public List<AtendimentoItemViewModel> Itens { get; set; } = new();
 
@@ -48,7 +60,7 @@ namespace RestauranteWeb.Models
         public string Nome { get; set; } = string.Empty;
         public decimal? Preco { get; set; }
 
-        [Range(0, double.MaxValue, ErrorMessage = "Informe uma quantidade válida.")]
+        [Range(1, 9999, ErrorMessage = "Informe uma quantidade válida.")]
         public decimal Quantidade { get; set; }
     }
 }

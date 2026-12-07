@@ -117,19 +117,34 @@ namespace RestauranteWeb.Controllers
         {
             try
             {
-                atendimentoService.AdicionarPedido(id, model.IdGarcom, model.Itens
+                logger.LogInformation("Adicionando pedido ao atendimento {AtendimentoId} com {ItensCount} itens", id, model.Itens.Count);
+
+                var itens = model.Itens
                     .Where(item => item.Quantidade > 0)
                     .Select(item => new Pedidoitemcardapio
                     {
                         IdItemCardapio = item.IdItemCardapio,
                         Quantidade = item.Quantidade
-                    }));
+                    })
+                    .ToList();
+
+                if (!itens.Any())
+                {
+                    ModelState.AddModelError(string.Empty, "Selecione pelo menos um item com quantidade maior que zero.");
+                    model.Id = id;
+                    CarregarListas(model);
+                    return View(nameof(Details), model);
+                }
+
+                atendimentoService.AdicionarPedido(id, model.IdGarcom, itens);
 
                 TempData["SuccessMessage"] = "Pedido registrado com sucesso.";
+                logger.LogInformation("Pedido adicionado com sucesso ao atendimento {AtendimentoId}", id);
                 return RedirectToAction(nameof(Details), new { id });
             }
             catch (InvalidOperationException exception)
             {
+                logger.LogWarning(exception, "Erro de operação ao registrar pedido: {Message}", exception.Message);
                 ModelState.AddModelError(string.Empty, exception.Message);
                 model.Id = id;
                 CarregarListas(model);
@@ -145,26 +160,65 @@ namespace RestauranteWeb.Controllers
             }
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
+        [HttpGet]
         public IActionResult Finalizar(int id)
         {
             try
             {
+                var atendimento = atendimentoService.Get(id);
+                if (atendimento is null)
+                {
+                    TempData["ErrorMessage"] = "O atendimento não foi encontrado.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                return View(ToViewModel(atendimento));
+            }
+            catch (Exception exception)
+            {
+                return TratarErroDeLeitura(exception, "consultar o atendimento para finalizar");
+            }
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Finalizar(int id, AtendimentoViewModel? model)
+        {
+            try
+            {
+                var atendimento = atendimentoService.Get(id);
+                if (atendimento is null)
+                {
+                    TempData["ErrorMessage"] = "O atendimento não foi encontrado.";
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var viewModel = ToViewModel(atendimento);
+
+                // Valida se o pagamento foi realizado
+                if (viewModel.Total > 0 && viewModel.TotalPago < viewModel.Total)
+                {
+                    TempData["ErrorMessage"] = $"Não é possível finalizar o atendimento: o pagamento total ainda não foi realizado (Total: {viewModel.Total:C} | Pago: {viewModel.TotalPago:C}).";
+                    return RedirectToAction(nameof(Finalizar), new { id });
+                }
+
                 atendimentoService.Finalizar(id);
-                TempData["SuccessMessage"] = "Atendimento finalizado com sucesso.";
+                TempData["SuccessMessage"] = "Atendimento finalizado com sucesso. A mesa está disponível para novos atendimentos.";
+                logger.LogInformation("Atendimento {AtendimentoId} finalizado com sucesso.", id);
+                return RedirectToAction(nameof(Index));
             }
             catch (InvalidOperationException exception)
             {
+                logger.LogWarning(exception, "Erro de operação ao finalizar atendimento {AtendimentoId}: {Message}", id, exception.Message);
                 TempData["ErrorMessage"] = exception.Message;
+                return RedirectToAction(nameof(Finalizar), new { id });
             }
             catch (Exception exception)
             {
                 logger.LogError(exception, "Erro ao finalizar o atendimento {AtendimentoId}.", id);
                 TempData["ErrorMessage"] = ObterMensagemDePersistencia(exception, "finalizar o atendimento");
+                return RedirectToAction(nameof(Finalizar), new { id });
             }
-
-            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]
@@ -244,27 +298,40 @@ namespace RestauranteWeb.Controllers
 
         private static AtendimentoViewModel ToViewModel(Atendimento atendimento)
         {
-            return new AtendimentoViewModel
+            // Calcula o total a partir dos pedidos
+            var pedidosViewModels = atendimento.Pedidos.Select(pedido =>
             {
-                Id = (int)atendimento.Id,
-                Mesa = atendimento.IdMesaNavigation?.Identificacao ?? $"Mesa {atendimento.IdMesa}",
-                DataHoraInicio = atendimento.DataHoraInicio,
-                Status = atendimento.Status,
-                Total = atendimento.Total,
-                Pedidos = atendimento.Pedidos.Select(pedido => new AtendimentoPedidoViewModel
+                var itens = pedido.Pedidoitemcardapios.Select(item => new AtendimentoItemViewModel
+                {
+                    IdItemCardapio = item.IdItemCardapio,
+                    Nome = item.IdItemCardapioNavigation?.Nome ?? $"Item {item.IdItemCardapio}",
+                    Preco = item.IdItemCardapioNavigation?.Preco,
+                    Quantidade = item.Quantidade
+                }).ToList();
+
+                return new AtendimentoPedidoViewModel
                 {
                     Id = (int)pedido.Id,
                     DataHoraSolicitacao = pedido.DataHoraSolicitacao,
                     Status = pedido.Status,
                     NomeGarcom = pedido.IdGarcomNavigation?.Nome ?? $"Garçom {pedido.IdGarcom}",
-                    Itens = pedido.Pedidoitemcardapios.Select(item => new AtendimentoItemViewModel
-                    {
-                        IdItemCardapio = item.IdItemCardapio,
-                        Nome = item.IdItemCardapioNavigation?.Nome ?? $"Item {item.IdItemCardapio}",
-                        Preco = item.IdItemCardapioNavigation?.Preco,
-                        Quantidade = item.Quantidade
-                    }).ToList()
-                }).ToList()
+                    Total = itens.Sum(i => (i.Preco ?? 0) * i.Quantidade),
+                    Itens = itens
+                };
+            }).ToList();
+
+            var totalConta = pedidosViewModels.Sum(p => p.Total);
+
+            return new AtendimentoViewModel
+            {
+                Id = (int)atendimento.Id,
+                Mesa = atendimento.IdMesaNavigation?.Identificacao ?? $"Mesa {atendimento.IdMesa}",
+                DataHoraInicio = atendimento.DataHoraInicio,
+                DataHoraFim = atendimento.DataHoraFim,
+                Status = atendimento.Status,
+                Total = totalConta,
+                TotalPago = atendimento.Pagamentos?.Sum(p => p.Valor) ?? 0m,
+                Pedidos = pedidosViewModels
             };
         }
     }

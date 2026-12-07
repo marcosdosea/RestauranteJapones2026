@@ -143,14 +143,28 @@ namespace Service
                 throw new InvalidOperationException("Somente um atendimento iniciado pode ser encerrado.");
             }
 
-            atendimento.Status = status;
-            atendimento.DataHoraFim = DateTime.Now;
             atendimento.TotalConta = context.Pedidos
                 .Where(pedido => pedido.IdAtendimento == atendimento.Id)
                 .SelectMany(pedido => pedido.Pedidoitemcardapios)
                 .Join(context.Itemcardapios, item => item.IdItemCardapio, cardapio => cardapio.Id, (item, cardapio) => item.Quantidade * (cardapio.Preco ?? 0))
                 .Sum();
             atendimento.Total = atendimento.TotalConta + atendimento.TotalServico - atendimento.TotalDesconto;
+
+            if (status == StatusFinalizado)
+            {
+                var totalPago = context.Pagamentos
+                    .Where(pagamento => pagamento.IdAtendimento == atendimento.Id)
+                    .Sum(pagamento => (decimal?)pagamento.Valor) ?? 0m;
+
+                if (totalPago < atendimento.Total)
+                {
+                    throw new InvalidOperationException(
+                        $"Não é possível finalizar o atendimento: o pagamento total ainda não foi realizado (Total: {atendimento.Total:C} | Pago: {totalPago:C}).");
+                }
+            }
+
+            atendimento.Status = status;
+            atendimento.DataHoraFim = DateTime.Now;
             context.SaveChanges();
         }
 

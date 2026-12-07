@@ -68,28 +68,18 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="NomeRestaurante" class="control-label"></label>
-                <input asp-for="NomeRestaurante" class="form-control" />
-                <span asp-validation-for="NomeRestaurante" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="NomeTipoFuncionario" class="control-label"></label>
-                <input asp-for="NomeTipoFuncionario" class="form-control" />
-                <span asp-validation-for="NomeTipoFuncionario" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
                 <label asp-for="IdRestaurante" class="control-label"></label>
-                <input asp-for="IdRestaurante" class="form-control" />
-                <select asp-for="IdRestaurante" class="form-select" asp-items="ViewBag.Restaurantes"></select>
+                <select asp-for="IdRestaurante" class="form-select" asp-items="ViewBag.Restaurantes">
+                    <option value="">-- Selecione um Restaurante --</option>
+                </select>
                 <span asp-validation-for="IdRestaurante" class="text-danger"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="IdTipoFuncionario" class="control-label"></label>
-                <input asp-for="IdTipoFuncionario" class="form-control" />
-                <select asp-for="IdTipoFuncionario" class="form-select" asp-items="ViewBag.TipoFuncionarios"></select>
+                <select asp-for="IdTipoFuncionario" class="form-select" asp-items="ViewBag.TipoFuncionarios">
+                    <option value="">-- Selecione um Tipo de Funcionário --</option>
+                </select>
                 <span asp-validation-for="IdTipoFuncionario" class="text-danger"></span>
             </div>
             <div class="form-group">

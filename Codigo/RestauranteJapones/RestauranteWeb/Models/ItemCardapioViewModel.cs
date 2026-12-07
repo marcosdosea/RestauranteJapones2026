@@ -13,7 +13,7 @@ namespace RestauranteWeb.Models
         public string Nome { get; set; } = null!;
 
         [Display(Name = "Preço")]
-        [Range(typeof(decimal), "0", "99999999.99", ErrorMessage = "O preço deve estar entre 0 e 99999999,99")]
+        [Range(0.0, 999999.99, ErrorMessage = "O preço deve estar entre 0 e 999999,99")]
         public decimal? Preco { get; set; }
 
         [Display(Name = "Detalhes")]
