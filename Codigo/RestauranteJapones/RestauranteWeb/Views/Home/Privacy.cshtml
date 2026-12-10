@@ -1,6 +1,110 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+@{
+    ViewData["Title"] = "Política de Privacidade";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="sd-page-header">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Privacidade</li>
+        </ol>
+    </nav>
+    <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-shield-lock"></i></span> Política de Privacidade</h1>
+    <p class="text-secondary mb-0">Última atualização: dezembro de 2026</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <article class="card">
+            <div class="card-body">
+                <p>
+                    O <strong>SakuraDesk</strong> é um sistema de gestão gastronômica. Esta política explica, de forma
+                    simples, quais dados são tratados no sistema, para que servem e quais são os seus direitos,
+                    conforme a Lei Geral de Proteção de Dados Pessoais (LGPD &ndash; Lei nº 13.709/2018).
+                </p>
+
+                <h2 class="h5 mt-4" id="dados">1. Dados que coletamos</h2>
+                <ul>
+                    <li><strong>Dados de funcionários:</strong> nome, CPF, endereço, telefones, função e restaurante vinculado.</li>
+                    <li><strong>Dados do restaurante:</strong> nome, CNPJ, endereço, telefones e tipo de estabelecimento.</li>
+                    <li><strong>Dados operacionais:</strong> mesas, atendimentos, pedidos, itens do cardápio e pagamentos registrados.</li>
+                    <li><strong>Dados técnicos:</strong> informações mínimas de funcionamento, como cookies essenciais de sessão e segurança.</li>
+                </ul>
+
+                <h2 class="h5 mt-4" id="finalidade">2. Para que usamos os dados</h2>
+                <ul>
+                    <li>Operar o atendimento: abrir mesas, registrar pedidos e pagamentos e finalizar contas.</li>
+                    <li>Gerir a equipe, o cardápio e o cadastro do estabelecimento.</li>
+                    <li>Garantir a segurança do sistema e prevenir fraudes ou acessos indevidos.</li>
+                    <li>Cumprir obrigações legais, fiscais e regulatórias.</li>
+                </ul>
+
+                <h2 class="h5 mt-4" id="base-legal">3. Base legal</h2>
+                <p>
+                    O tratamento ocorre para a execução das atividades do estabelecimento, para o cumprimento de
+                    obrigação legal ou regulatória e, quando necessário, mediante o consentimento do titular.
+                </p>
+
+                <h2 class="h5 mt-4" id="compartilhamento">4. Compartilhamento</h2>
+                <p>
+                    Os dados não são vendidos. Podem ser compartilhados apenas com prestadores de serviço
+                    necessários à operação (como hospedagem e meios de pagamento) e com autoridades, quando
+                    exigido por lei.
+                </p>
+
+                <h2 class="h5 mt-4" id="armazenamento">5. Armazenamento e segurança</h2>
+                <p>
+                    Adotamos medidas técnicas e administrativas para proteger os dados contra acessos não
+                    autorizados, perda ou alteração. Os dados são mantidos pelo tempo necessário para cumprir as
+                    finalidades descritas ou as obrigações legais aplicáveis.
+                </p>
+
+                <h2 class="h5 mt-4" id="cookies">6. Cookies</h2>
+                <p>
+                    O sistema utiliza apenas cookies essenciais ao funcionamento e à segurança, como a proteção
+                    contra requisições forjadas. Não utilizamos cookies de publicidade.
+                </p>
+
+                <h2 class="h5 mt-4" id="direitos">7. Seus direitos</h2>
+                <p>Nos termos do art. 18 da LGPD, você pode solicitar a qualquer momento:</p>
+                <ul>
+                    <li>confirmação da existência de tratamento e acesso aos seus dados;</li>
+                    <li>correção de dados incompletos, inexatos ou desatualizados;</li>
+                    <li>anonimização, bloqueio ou eliminação de dados desnecessários;</li>
+                    <li>portabilidade dos dados e informação sobre compartilhamentos;</li>
+                    <li>revogação do consentimento, quando aplicável.</li>
+                </ul>
+
+                <h2 class="h5 mt-4" id="contato">8. Contato</h2>
+                <p>
+                    Para exercer seus direitos ou tirar dúvidas sobre esta política, entre em contato com o
+                    responsável pelo tratamento de dados do estabelecimento pelo e-mail
+                    <strong>[e-mail de contato]</strong>.
+                </p>
+
+                <h2 class="h5 mt-4" id="alteracoes">9. Alterações desta política</h2>
+                <p class="mb-0">
+                    Esta política pode ser atualizada periodicamente. A data da última revisão fica sempre
+                    indicada no topo desta página.
+                </p>
+            </div>
+        </article>
+    </div>
+
+    <aside class="col-lg-4">
+        <div class="card" style="position: sticky; top: 5.5rem;">
+            <div class="card-header"><h2 class="h6 mb-0">Nesta página</h2></div>
+            <div class="list-group list-group-flush">
+                <a class="list-group-item list-group-item-action" href="#dados">1. Dados que coletamos</a>
+                <a class="list-group-item list-group-item-action" href="#finalidade">2. Para que usamos</a>
+                <a class="list-group-item list-group-item-action" href="#base-legal">3. Base legal</a>
+                <a class="list-group-item list-group-item-action" href="#compartilhamento">4. Compartilhamento</a>
+                <a class="list-group-item list-group-item-action" href="#armazenamento">5. Armazenamento e segurança</a>
+                <a class="list-group-item list-group-item-action" href="#cookies">6. Cookies</a>
+                <a class="list-group-item list-group-item-action" href="#direitos">7. Seus direitos</a>
+                <a class="list-group-item list-group-item-action" href="#contato">8. Contato</a>
+                <a class="list-group-item list-group-item-action" href="#alteracoes">9. Alterações</a>
+            </div>
+        </div>
+    </aside>
+</div>

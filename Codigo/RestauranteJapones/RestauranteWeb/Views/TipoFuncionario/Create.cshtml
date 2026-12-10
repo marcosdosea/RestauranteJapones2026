@@ -1,29 +1,55 @@
 @model RestauranteWeb.Models.TipoFuncionarioViewModel
-
 @{
     ViewData["Title"] = "Novo tipo de funcionário";
 }
 
-<h1>Novo tipo de funcionário</h1>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Tipos de Funcionário</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Novo</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-person-badge"></i></span> Novo tipo de funcionário</h1>
+        <p class="text-secondary mb-0">Preencha os dados para cadastrar.</p>
+    </div>
 
-<h4 id="titulo-dados-tipo-funcionario">Tipo de funcionário</h4>
-<hr />
-<section class="row" aria-labelledby="titulo-dados-tipo-funcionario">
-    <article class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <p class="form-group">
-                <label asp-for="Nome" class="control-label"></label>
-                <input asp-for="Nome" class="form-control" />
-                <span asp-validation-for="Nome" class="text-danger"></span>
-            </p>
-            <nav class="form-group mt-2" aria-label="Ações do formulário">
-                <input type="submit" value="Cadastrar" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-secondary">Voltar</a>
-            </nav>
-        </form>
-    </article>
-</section>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-xl-5 col-lg-7">
+        <section class="card" aria-labelledby="titulo-formulario">
+            <div class="sd-form-head">
+                <span class="sd-title-icon"><i class="bi bi-person-badge"></i></span>
+                <div>
+                    <h2 id="titulo-formulario">Novo tipo de funcionário</h2>
+                    <p>Preencha os dados para cadastrar.</p>
+                </div>
+            </div>
+            <form asp-action="Create" method="post">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Nome" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-fonts"></i></span>
+                    <input asp-for="Nome" class="form-control" placeholder="Ex.: Garçom, Cozinheiro, Caixa" />
+                </div>
+                <span asp-validation-for="Nome" class="text-danger small"></span>
+            </div>
+        </div>
+                </div>
+                <div class="sd-form-actions">
+                    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Cadastrar</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}

@@ -28,6 +28,13 @@ namespace Service
 
         public void Delete(uint id)
         {
+            if (context.Funcionarios.Any(funcionario => funcionario.IdRestaurante == id) ||
+                context.Mesas.Any(mesa => mesa.IdRestaurante == id) ||
+                context.Itemcardapios.Any(item => item.IdRestaurante == id))
+            {
+                throw new InvalidOperationException("Não é possível excluir este restaurante porque existem funcionários, mesas ou itens do cardápio vinculados a ele.");
+            }
+
             var restaurante = context.Restaurantes.Find(id);
             if (restaurante is not null)
             {

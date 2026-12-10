@@ -1,37 +1,57 @@
 @model RestauranteWeb.Models.PedidoViewModel
-
 @{
-    ViewData["Title"] = "Detalhes do Pedido";
+    ViewData["Title"] = "Detalhes do pedido";
+    string Inicial(string texto) => string.IsNullOrWhiteSpace(texto) ? "?" : texto.Trim().Substring(0, 1).ToUpperInvariant();
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-7">
-        <div class="card shadow-sm border-0">
-            <div class="card-header bg-white py-3">
-                <h4 class="mb-0">Detalhes do Pedido</h4>
-            </div>
-            <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Mesa)</dt>
-                    <dd class="col-sm-7 fw-semibold">@Model.Mesa</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.NomeGarcom)</dt>
-                    <dd class="col-sm-7">@Model.NomeGarcom</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.DataHoraSolicitacao)</dt>
-                    <dd class="col-sm-7">@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.DaaHoraAtendimento)</dt>
-                    <dd class="col-sm-7">@Model.DaaHoraAtendimento.ToString("dd/MM/yyyy HH:mm")</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Status)</dt>
-                    <dd class="col-sm-7">@Model.StatusTexto</dd>
-                </dl>
-            </div>
-            <div class="card-footer bg-white d-flex justify-content-between">
-                <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
-                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
-            </div>
-        </div>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Pedidos</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Detalhes</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-receipt"></i></span> Detalhes do pedido</h1>
+        <p class="text-secondary mb-0">Informações completas do pedido.</p>
     </div>
+
 </div>
+
+<section class="card" aria-label="Detalhes do pedido">
+    <div class="sd-detail-hero">
+        <span class="sd-avatar sd-avatar-lg"><i class="bi bi-receipt"></i></span>
+        <div class="flex-grow-1">
+            <h2>Pedido #@Model.Id</h2>
+            <p class="text-secondary mb-0">Mesa @Model.Mesa &middot; @Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</p>
+        </div>
+
+    </div>
+    <dl class="sd-fields">
+        <div class="sd-field">
+            <dt><i class="bi bi-grid"></i> @Html.DisplayNameFor(m => m.Mesa)</dt>
+            <dd>@Model.Mesa</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-person"></i> @Html.DisplayNameFor(m => m.NomeGarcom)</dt>
+            <dd>@Model.NomeGarcom</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-clock"></i> @Html.DisplayNameFor(m => m.DataHoraSolicitacao)</dt>
+            <dd>@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-clock-history"></i> @Html.DisplayNameFor(m => m.DaaHoraAtendimento)</dt>
+            <dd>@Model.DaaHoraAtendimento.ToString("dd/MM/yyyy HH:mm")</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-flag"></i> @Html.DisplayNameFor(m => m.Status)</dt>
+            <dd><span class="sd-pill @(Model.Status == "A" ? "sd-pill-success" : Model.Status == "C" ? "sd-pill-danger" : "sd-pill-warning")">@Model.StatusTexto</span></dd>
+        </div>
+    </dl>
+    <nav class="sd-form-actions" aria-label="Ações">
+        <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar</a>
+    </nav>
+</section>

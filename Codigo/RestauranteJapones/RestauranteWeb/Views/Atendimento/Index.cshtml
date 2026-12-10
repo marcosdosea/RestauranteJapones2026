@@ -1,12 +1,26 @@
 @model IEnumerable<RestauranteWeb.Models.AtendimentoViewModel>
 @{
-    ViewData["Title"] = "Atendimentos ativos";
+    ViewData["Title"] = "Painel de Atendimentos";
+    var agora = DateTime.Now;
+    var totalAtendimentos = Model.Count();
+    var totalPedidos = Model.Sum(a => a.Pedidos.Count);
+    var totalEmAtendimento = Model.Sum(a => a.Total);
 }
 
-<header class="d-flex justify-content-between align-items-center mb-3">
-    <h1>Atendimentos ativos</h1>
-    <a asp-controller="Mesa" asp-action="Index" class="btn btn-primary">Iniciar em uma mesa</a>
-</header>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-start gap-3">
+    <div>
+        <h1>Painel de Atendimentos &bull; SakuraDesk</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Atendimentos</li>
+            </ol>
+        </nav>
+    </div>
+    <a asp-controller="Mesa" asp-action="Index" class="btn btn-primary">
+        <i class="bi bi-plus-lg"></i> Iniciar em uma mesa
+    </a>
+</div>
 
 @if (TempData["SuccessMessage"] is string successMessage)
 {
@@ -17,27 +31,73 @@
     <div class="alert alert-danger">@errorMessage</div>
 }
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info">Não há atendimentos iniciados no momento.</div>
-}
-else
-{
-    <section class="table-responsive" aria-labelledby="titulo-atendimentos">
-        <h2 id="titulo-atendimentos" class="visually-hidden">Lista de atendimentos ativos</h2>
-        <table class="table table-striped align-middle">
-            <thead><tr><th>Mesa</th><th>Início</th><th>Pedidos</th><th></th></tr></thead>
-            <tbody>
-            @foreach (var atendimento in Model)
-            {
-                <tr>
-                    <td>@atendimento.Mesa</td>
-                    <td>@atendimento.DataHoraInicio.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@atendimento.Pedidos.Count</td>
-                    <td><a asp-action="Details" asp-route-id="@atendimento.Id" class="btn btn-sm btn-outline-primary">Abrir atendimento</a></td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </section>
-}
+<section class="sd-stats" aria-label="Indicadores">
+    <div class="sd-stat">
+        <div class="sd-ring" style="--pct: @(totalAtendimentos > 0 ? 100 : 0)"></div>
+        <div>
+            <span class="sd-stat-label">Mesas Ativas</span>
+            <span class="sd-stat-value">@totalAtendimentos</span>
+        </div>
+    </div>
+    <div class="sd-stat">
+        <div>
+            <span class="sd-stat-label">Pedidos Lançados</span>
+            <span class="sd-count-badge">@totalPedidos</span>
+        </div>
+    </div>
+    <div class="sd-stat">
+        <div>
+            <span class="sd-stat-label">Total em Atendimento</span>
+            <span class="sd-stat-value">@totalEmAtendimento.ToString("C")</span>
+        </div>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="titulo-atendimentos">
+    <div class="card-body">
+        <h2 id="titulo-atendimentos" class="h5 mb-1">Atendimentos em Andamento</h2>
+        <p class="text-secondary small mb-3">Acompanhe e finalize os atendimentos das mesas.</p>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info mb-0">Não há atendimentos iniciados no momento.</div>
+        }
+        else
+        {
+            <div class="sd-table-grid">
+                @foreach (var atendimento in Model.OrderBy(a => a.DataHoraInicio))
+                {
+                    var decorrido = agora - atendimento.DataHoraInicio;
+                    if (decorrido < TimeSpan.Zero) { decorrido = TimeSpan.Zero; }
+                    var pillClasse = decorrido.TotalMinutes < 60 ? "sd-pill-success"
+                                   : decorrido.TotalMinutes < 120 ? "sd-pill-warning"
+                                   : "sd-pill-danger";
+                    var garcom = atendimento.Pedidos
+                        .OrderByDescending(p => p.DataHoraSolicitacao)
+                        .Select(p => p.NomeGarcom)
+                        .FirstOrDefault();
+
+                    <article class="sd-table-card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h3>Mesa @atendimento.Mesa</h3>
+                            <span class="sd-pill @pillClasse" title="Tempo desde o início (@atendimento.DataHoraInicio.ToString("dd/MM/yyyy HH:mm"))">
+                                <i class="bi bi-clock"></i> @((int)decorrido.TotalHours):@decorrido.Minutes.ToString("00")
+                            </span>
+                        </div>
+                        <div class="sd-table-meta">
+                            @if (!string.IsNullOrWhiteSpace(garcom))
+                            {
+                                <span><i class="bi bi-person"></i>Garçom: @garcom</span>
+                            }
+                            <span><i class="bi bi-cash-coin"></i>@atendimento.Total.ToString("C")</span>
+                        </div>
+                        <div class="sd-table-meta">
+                            <span><i class="bi bi-receipt"></i>Pedidos: @atendimento.Pedidos.Count</span>
+                        </div>
+                        <a asp-action="Details" asp-route-id="@atendimento.Id" class="btn btn-sd-ghost btn-sm mt-1">Gerenciar / Finalizar</a>
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>

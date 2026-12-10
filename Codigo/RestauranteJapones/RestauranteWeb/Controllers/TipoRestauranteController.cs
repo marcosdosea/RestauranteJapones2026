@@ -44,11 +44,13 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(TipoRestauranteViewModel tiporestauranteViewModel)
         {
-            if(ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                Tiporestaurante tiporestaurante = TipoRestauranteMapper.ToEntity(tiporestauranteViewModel);
-                tipoRestauranteService.Create(tiporestaurante);
+                return View(tiporestauranteViewModel);
             }
+
+            Tiporestaurante tiporestaurante = TipoRestauranteMapper.ToEntity(tiporestauranteViewModel);
+            tipoRestauranteService.Create(tiporestaurante);
             return RedirectToAction(nameof(Index));
         }
 
@@ -65,11 +67,13 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Edit(uint id, TipoRestauranteViewModel tiporestauranteViewModel)
         {
-            if(ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                Tiporestaurante tiporestaurante = TipoRestauranteMapper.ToEntity(tiporestauranteViewModel);
-                tipoRestauranteService.Edit(tiporestaurante);
+                return View(tiporestauranteViewModel);
             }
+
+            Tiporestaurante tiporestaurante = TipoRestauranteMapper.ToEntity(tiporestauranteViewModel);
+            tipoRestauranteService.Edit(tiporestaurante);
             return RedirectToAction(nameof(Index));
         }
 
@@ -86,7 +90,12 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Delete(TipoRestauranteViewModel tiporestauranteViewModel)
         {
-            tipoRestauranteService.Delete(tiporestauranteViewModel.Id);
+            if (!tipoRestauranteService.Delete(tiporestauranteViewModel.Id))
+            {
+                ModelState.AddModelError(string.Empty, "Não é possível excluir este tipo porque há restaurantes vinculados a ele.");
+                return View(tiporestauranteViewModel);
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

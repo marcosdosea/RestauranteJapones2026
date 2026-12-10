@@ -1,16 +1,47 @@
 @model RestauranteWeb.Models.ItemCardapioViewModel
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Novo item do cardápio";
 }
-<h1>Create</h1>
-<hr />
-<section class="row col-md-8" aria-labelledby="titulo-cadastro-item-cardapio">
-<h2 id="titulo-cadastro-item-cardapio" class="visually-hidden">Dados do item do cardápio</h2>
-<form asp-action="Create">
-    <p asp-validation-summary="ModelOnly" class="text-danger"></p>
-    <partial name="_Form" model="Model" />
-    <input type="submit" value="Create" class="btn btn-primary" />
-    <a asp-action="Index">Back to List</a>
-</form>
-</section>
-@section Scripts { <partial name="_ValidationScriptsPartial" /> }
+
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Itens do Cardápio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Novo</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-cup-hot"></i></span> Novo item do cardápio</h1>
+        <p class="text-secondary mb-0">Cadastre um prato ou bebida.</p>
+    </div>
+
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-xl-7 col-lg-9">
+        <section class="card" aria-labelledby="titulo-formulario">
+            <div class="sd-form-head">
+                <span class="sd-title-icon"><i class="bi bi-cup-hot"></i></span>
+                <div>
+                    <h2 id="titulo-formulario">Novo item do cardápio</h2>
+                    <p>Cadastre um prato ou bebida.</p>
+                </div>
+            </div>
+            <form asp-action="Create" method="post">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+            <partial name="_Form" model="Model" />
+                </div>
+                <div class="sd-form-actions">
+                    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Cadastrar</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

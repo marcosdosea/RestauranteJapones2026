@@ -1,63 +1,98 @@
 @model IEnumerable<RestauranteWeb.Models.PedidoViewModel>
-
 @{
     ViewData["Title"] = "Pedidos";
+    string ClasseStatus(string status) => status == "A" ? "sd-pill-success" : status == "C" ? "sd-pill-danger" : "sd-pill-warning";
 }
+
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Pedidos</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-receipt"></i></span> Pedidos</h1>
+        <p class="text-secondary mb-0">Pedidos lançados nos atendimentos.</p>
+    </div>
+    <a asp-controller="Atendimento" asp-action="Index" class="btn btn-primary"><i class="bi bi-bell"></i> Selecionar atendimento</a>
+</div>
 
 @if (TempData["SuccessMessage"] is string successMessage)
 {
-    <p class="alert alert-success" role="status">@successMessage</p>
+    <div class="alert alert-success d-flex align-items-center gap-2" role="status"><i class="bi bi-check-circle"></i> @successMessage</div>
 }
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-    <p class="alert alert-danger" role="alert">@errorMessage</p>
+    <div class="alert alert-danger d-flex align-items-center gap-2" role="alert"><i class="bi bi-exclamation-octagon"></i> @errorMessage</div>
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2 class="mb-0">Pedidos</h2>
-        <small class="text-muted">Pedidos da mesa após o início do atendimento</small>
+<section class="card sd-list-card" aria-label="Lista de pedidos">
+    <div class="sd-toolbar">
+        <div class="sd-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Buscar pedidos..." aria-label="Buscar" data-sd-filter="#listaPedidos" />
+        </div>
+        <span class="sd-count"><strong data-sd-visible>@Model.Count()</strong> de @Model.Count() registro(s)</span>
     </div>
-    <a asp-controller="Atendimento"
-       asp-action="Index"
-       class="btn btn-primary">
-        Selecionar atendimento
-    </a>
-</div>
+    @if (!Model.Any())
+    {
+        <div class="sd-empty">
+            <i class="bi bi-receipt"></i>
+            <p class="mb-3">Nenhum registro cadastrado ainda.</p>
+            <a asp-controller="Atendimento" asp-action="Index" class="btn btn-primary btn-sm"><i class="bi bi-bell"></i> Selecionar atendimento</a>
+        </div>
+    }
+    else
+    {
 
-<div class="card shadow-sm border-0">
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="tabelaPedidos" class="table table-striped table-hover align-middle w-100">
-                <thead class="table-light">
+        <div id="listaPedidos" class="table-responsive">
+            <table id="tabelaPedidos" class="table table-hover align-middle sd-table mb-0">
+                <thead>
                     <tr>
-                        <th>Solicitação</th>
-                        <th>Mesa</th>
-                        <th>Garçom</th>
-                        <th>Status</th>
-                        <th class="text-end" style="width: 210px;">Ações</th>
+                        <th scope="col">Solicitação</th>
+                        <th scope="col">Mesa</th>
+                        <th scope="col">Garçom</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-end"></th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var item in Model)
                     {
-                        <tr>
-                            <td>@item.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</td>
-                            <td class="fw-semibold">@item.Mesa</td>
-                            <td>@item.NomeGarcom</td>
-                            <td>@item.StatusTexto</td>
+                        <tr data-sd-item>
+                            <td data-label="Solicitação">
+                                <div class="sd-cell-main">
+                                    <span class="sd-avatar sd-avatar-soft"><i class="bi bi-receipt"></i></span>
+                                    <div>
+                                        <span class="sd-cell-title">@item.DataHoraSolicitacao.ToString("dd/MM/yyyy")</span>
+                                        <span class="sd-cell-sub">@item.DataHoraSolicitacao.ToString("HH:mm")</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Mesa" class="fw-semibold">Mesa @item.Mesa</td>
+                            <td data-label="Garçom"><i class="bi bi-person text-secondary"></i> @item.NomeGarcom</td>
+                            <td data-label="Status">
+                                <span class="sd-pill @ClasseStatus(item.Status)">@item.StatusTexto</span>
+                            </td>
                             <td class="text-end">
-                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Editar</a>
-                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detalhes</a>
-                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
+                                <div class="sd-actions">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="sd-icon-btn" title="Detalhes" aria-label="Detalhes"><i class="bi bi-eye"></i></a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="sd-icon-btn warn" title="Editar" aria-label="Editar"><i class="bi bi-pencil"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="sd-icon-btn danger" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></a>
+                                </div>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
-    </div>
-</div>
+        <div class="sd-empty d-none" data-sd-noresult>
+            <i class="bi bi-search"></i>
+            <p class="mb-0">Nada encontrado para a busca.</p>
+        </div>
+    }
+</section>
 
 @section Scripts {
     <script>

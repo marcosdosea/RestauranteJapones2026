@@ -48,6 +48,11 @@ namespace Service
         /// <param name="id">O ID do funcionário a ser removido.</param>
         public void Delete(uint id)
         {
+            if (context.Pedidos.Any(pedido => pedido.IdGarcom == id))
+            {
+                throw new InvalidOperationException("Não é possível excluir este funcionário porque há pedidos vinculados a ele.");
+            }
+
             var funcionario = context.Funcionarios.Find(id);
             if (funcionario != null)
             {

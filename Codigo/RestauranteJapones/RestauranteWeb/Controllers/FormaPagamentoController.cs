@@ -43,11 +43,13 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(FormaPagamentoViewModel formaPagamentoViewModel)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                Formapagamento formaPagamento = FormaPagamentoMapper.ToEntity(formaPagamentoViewModel);
-                formaPagamentoService.Create(formaPagamento);
+                return View(formaPagamentoViewModel);
             }
+
+            Formapagamento formaPagamento = FormaPagamentoMapper.ToEntity(formaPagamentoViewModel);
+            formaPagamentoService.Create(formaPagamento);
             return RedirectToAction(nameof(Index));
         }
 
@@ -64,11 +66,13 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Edit(uint id, FormaPagamentoViewModel formaPagamentoViewModel)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                Formapagamento formaPagamento = FormaPagamentoMapper.ToEntity(formaPagamentoViewModel);
-                formaPagamentoService.Edit(formaPagamento);
+                return View(formaPagamentoViewModel);
             }
+
+            Formapagamento formaPagamento = FormaPagamentoMapper.ToEntity(formaPagamentoViewModel);
+            formaPagamentoService.Edit(formaPagamento);
             return RedirectToAction(nameof(Index));
         }
 
@@ -85,7 +89,16 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Delete(FormaPagamentoViewModel formaPagamentoViewModel)
         {
-            formaPagamentoService.Delete(formaPagamentoViewModel.Id);
+            try
+            {
+                formaPagamentoService.Delete(formaPagamentoViewModel.Id);
+            }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                return View(formaPagamentoViewModel);
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

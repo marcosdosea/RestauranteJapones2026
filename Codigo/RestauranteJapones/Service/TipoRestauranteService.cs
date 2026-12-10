@@ -29,17 +29,25 @@ namespace Service
         }
 
         /// <summary>
-        /// Remover um tipo de restaurante da base de dados
+        /// Remove um tipo de restaurante somente quando não há restaurantes vinculados.
         /// </summary>
         /// <param name="id">Id do tipo de restaurante</param>
-        public void Delete(uint id)
+        /// <returns>False quando o tipo ainda está em uso.</returns>
+        public bool Delete(uint id)
         {
+            if (context.Restaurantes.Any(restaurante => restaurante.IdTipoRestaurante == id))
+            {
+                return false;
+            }
+
             var tipoRestaurante = context.Tiporestaurantes.Find(id);
             if (tipoRestaurante != null)
             {
                 context.Remove(tipoRestaurante);
                 context.SaveChanges();
             }
+
+            return true;
         }
 
         /// <summary>

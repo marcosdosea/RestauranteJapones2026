@@ -1,47 +1,100 @@
 @model IEnumerable<RestauranteWeb.Models.ItemCardapioViewModel>
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Itens do Cardápio";
+    string Inicial(string texto) => string.IsNullOrWhiteSpace(texto) ? "?" : texto.Trim().Substring(0, 1).ToUpperInvariant();
+    bool Positivo(string texto) => !string.IsNullOrWhiteSpace(texto) && !texto.Trim().StartsWith("N", StringComparison.OrdinalIgnoreCase) && !texto.Trim().StartsWith("In", StringComparison.OrdinalIgnoreCase);
 }
 
-<h1>Index</h1>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Itens do Cardápio</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-cup-hot"></i></span> Itens do Cardápio</h1>
+        <p class="text-secondary mb-0">Pratos e bebidas disponíveis para pedido.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Novo item</a>
+</div>
+
 @if (TempData["SuccessMessage"] is string successMessage)
 {
-    <p class="alert alert-success" role="status">@successMessage</p>
+    <div class="alert alert-success d-flex align-items-center gap-2" role="status"><i class="bi bi-check-circle"></i> @successMessage</div>
 }
 @if (TempData["ErrorMessage"] is string errorMessage)
 {
-    <p class="alert alert-danger" role="alert">@errorMessage</p>
+    <div class="alert alert-danger d-flex align-items-center gap-2" role="alert"><i class="bi bi-exclamation-octagon"></i> @errorMessage</div>
 }
-<p><a asp-action="Create">Create New</a></p>
-<table class="table">
-    <caption class="visually-hidden">Itens do cardápio cadastrados</caption>
-    <thead>
-        <tr>
-            <th scope="col">Nome</th>
-            <th scope="col">Preço</th>
-            <th scope="col">Grupo</th>
-            <th scope="col">Restaurante</th>
-            <th scope="col">Ativo</th>
-            <th scope="col">Disponível</th>
-            <th scope="col"></th>
-        </tr>
-    </thead>
-    <tbody>
-    @foreach (var item in Model)
+
+<section class="card sd-list-card" aria-label="Lista de itens do cardápio">
+    <div class="sd-toolbar">
+        <div class="sd-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Buscar itens do cardápio..." aria-label="Buscar" data-sd-filter="#listaItens" />
+        </div>
+        <span class="sd-count"><strong data-sd-visible>@Model.Count()</strong> de @Model.Count() registro(s)</span>
+    </div>
+    @if (!Model.Any())
     {
-        <tr>
-            <td>@item.Nome</td>
-            <td>@item.Preco?.ToString("N2")</td>
-            <td>@item.NomeGrupoCardapio</td>
-            <td>@item.NomeRestaurante</td>
-            <td>@item.AtivoTexto</td>
-            <td>@item.DisponivelTexto</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
+        <div class="sd-empty">
+            <i class="bi bi-cup-hot"></i>
+            <p class="mb-3">Nenhum registro cadastrado ainda.</p>
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Cadastrar agora</a>
+        </div>
     }
-    </tbody>
-</table>
+    else
+    {
+
+        <div id="listaItens" class="table-responsive">
+            <table class="table table-hover align-middle sd-table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">Item</th>
+                        <th scope="col">Restaurante</th>
+                        <th scope="col">Preço</th>
+                        <th scope="col">Ativo</th>
+                        <th scope="col">Disponível</th>
+                        <th scope="col" class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr data-sd-item>
+                            <td data-label="Item">
+                                <div class="sd-cell-main">
+                                    <span class="sd-avatar">@Inicial(item.Nome)</span>
+                                    <div>
+                                        <span class="sd-cell-title">@item.Nome</span>
+                                        <span class="sd-cell-sub">@item.NomeGrupoCardapio</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td data-label="Restaurante">@item.NomeRestaurante</td>
+                            <td data-label="Preço" class="fw-semibold">@item.Preco?.ToString("C")</td>
+                            <td data-label="Ativo">
+                                <span class="sd-pill @(Positivo(item.AtivoTexto) ? "sd-pill-success" : "sd-pill-neutral")">@item.AtivoTexto</span>
+                            </td>
+                            <td data-label="Disponível">
+                                <span class="sd-pill @(Positivo(item.DisponivelTexto) ? "sd-pill-success" : "sd-pill-warning")">@item.DisponivelTexto</span>
+                            </td>
+                            <td class="text-end">
+                                <div class="sd-actions">
+                                    <a asp-action="Details" asp-route-id="@item.Id" class="sd-icon-btn" title="Detalhes" aria-label="Detalhes"><i class="bi bi-eye"></i></a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="sd-icon-btn warn" title="Editar" aria-label="Editar"><i class="bi bi-pencil"></i></a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="sd-icon-btn danger" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="sd-empty d-none" data-sd-noresult>
+            <i class="bi bi-search"></i>
+            <p class="mb-0">Nada encontrado para a busca.</p>
+        </div>
+    }
+</section>

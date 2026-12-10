@@ -28,6 +28,11 @@ namespace Service
 
         public void Delete(uint id)
         {
+            if (context.Funcionarios.Any(funcionario => funcionario.IdTipoFuncionario == id))
+            {
+                throw new InvalidOperationException("Não é possível excluir este tipo porque há funcionários vinculados a ele.");
+            }
+
             var tipoFuncionario = context.Tipofuncionarios.Find(id);
             if (tipoFuncionario != null)
             {

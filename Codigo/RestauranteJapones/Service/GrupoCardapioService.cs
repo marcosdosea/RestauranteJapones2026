@@ -34,6 +34,11 @@ namespace Service
         /// <param name="id">Id do grupo de cardápio</param>
         public void Delete(uint id)
         {
+            if (context.Itemcardapios.Any(item => item.IdGrupoCardapio == id))
+            {
+                throw new InvalidOperationException("Não é possível excluir este grupo porque há itens do cardápio vinculados a ele.");
+            }
+
             var grupoCardapio = context.Grupocardapios.Find(id);
             if (grupoCardapio != null)
             {

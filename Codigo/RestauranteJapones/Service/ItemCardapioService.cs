@@ -31,6 +31,11 @@ namespace Service
         /// <param name="id">Id do item do cardápio</param>
         public void Delete(int id)
         {
+            if (context.Pedidoitemcardapios.Any(pedidoItem => pedidoItem.IdItemCardapio == (uint)id))
+            {
+                throw new InvalidOperationException("Não é possível excluir este item do cardápio porque há pedidos vinculados a ele.");
+            }
+
             var itemCardapio = context.Itemcardapios.Find((uint)id);
             if (itemCardapio is not null)
             {

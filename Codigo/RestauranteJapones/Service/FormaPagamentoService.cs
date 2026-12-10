@@ -31,6 +31,11 @@ namespace Service
         /// <param name="id">Id da forma de pagamento</param>
         public void Delete(uint id)
         {
+            if (context.Pagamentos.Any(pagamento => pagamento.IdFormaPagamento == id))
+            {
+                throw new InvalidOperationException("Não é possível excluir esta forma de pagamento porque há pagamentos vinculados a ela.");
+            }
+
             var formaPagamento = context.Formapagamentos.Find(id);
             if (formaPagamento != null)
             {

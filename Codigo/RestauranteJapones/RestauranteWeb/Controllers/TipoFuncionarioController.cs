@@ -97,7 +97,16 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Delete(TipoFuncionarioViewModel tipoFuncionarioViewModel)
         {
-            tipoFuncionarioService.Delete(tipoFuncionarioViewModel.Id);
+            try
+            {
+                tipoFuncionarioService.Delete(tipoFuncionarioViewModel.Id);
+            }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                return View(tipoFuncionarioViewModel);
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

@@ -1,94 +1,143 @@
 @model RestauranteWeb.Models.FuncionarioViewModel
-
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Novo funcionário";
 }
 
-<h1>Create</h1>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Funcionários</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Novo</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-people"></i></span> Novo funcionário</h1>
+        <p class="text-secondary mb-0">Preencha os dados do colaborador.</p>
+    </div>
 
-<h4>FuncionarioViewModel</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+</div>
 
-            <div class="form-group">
-                <label asp-for="Nome" class="control-label"></label>
-                <input asp-for="Nome" class="form-control" />
-                <span asp-validation-for="Nome" class="text-danger"></span>
+<div class="row justify-content-center">
+    <div class="col-xl-7 col-lg-9">
+        <section class="card" aria-labelledby="titulo-formulario">
+            <div class="sd-form-head">
+                <span class="sd-title-icon"><i class="bi bi-people"></i></span>
+                <div>
+                    <h2 id="titulo-formulario">Novo funcionário</h2>
+                    <p>Preencha os dados do colaborador.</p>
+                </div>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Cpf" class="control-label"></label>
-                <input asp-for="Cpf" class="form-control" />
-                <span asp-validation-for="Cpf" class="text-danger"></span>
+            <form asp-action="Create" method="post">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-12"><h3 class="sd-form-section">Dados pessoais</h3></div>
+            <div class="col-md-8">
+                <label asp-for="Nome" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input asp-for="Nome" class="form-control" />
+                </div>
+                <span asp-validation-for="Nome" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Cep" class="control-label"></label>
-                <input asp-for="Cep" class="form-control" />
-                <span asp-validation-for="Cep" class="text-danger"></span>
+            <div class="col-md-4">
+                <label asp-for="Cpf" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-vcard"></i></span>
+                    <input asp-for="Cpf" class="form-control" placeholder="000.000.000-00" />
+                </div>
+                <span asp-validation-for="Cpf" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Rua" class="control-label"></label>
-                <input asp-for="Rua" class="form-control" />
-                <span asp-validation-for="Rua" class="text-danger"></span>
+            <div class="col-md-6">
+                <label asp-for="IdRestaurante" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-shop"></i></span>
+                    <select asp-for="IdRestaurante" asp-items="ViewBag.Restaurantes" class="form-select">
+                        <option value="">-- Selecione um Restaurante --</option>
+                    </select>
+                </div>
+                <span asp-validation-for="IdRestaurante" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Bairro" class="control-label"></label>
-                <input asp-for="Bairro" class="form-control" />
-                <span asp-validation-for="Bairro" class="text-danger"></span>
+            <div class="col-md-6">
+                <label asp-for="IdTipoFuncionario" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                    <select asp-for="IdTipoFuncionario" asp-items="ViewBag.TipoFuncionarios" class="form-select">
+                        <option value="">-- Selecione um Tipo de Funcionário --</option>
+                    </select>
+                </div>
+                <span asp-validation-for="IdTipoFuncionario" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Cidade" class="control-label"></label>
-                <input asp-for="Cidade" class="form-control" />
-                <span asp-validation-for="Cidade" class="text-danger"></span>
+            <div class="col-12"><h3 class="sd-form-section">Endereço</h3></div>
+            <div class="col-md-4">
+                <label asp-for="Cep" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-geo"></i></span>
+                    <input asp-for="Cep" class="form-control" />
+                </div>
+                <span asp-validation-for="Cep" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Estado" class="control-label"></label>
-                <input asp-for="Estado" class="form-control" />
-                <span asp-validation-for="Estado" class="text-danger"></span>
+            <div class="col-md-8">
+                <label asp-for="Rua" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-signpost"></i></span>
+                    <input asp-for="Rua" class="form-control" />
+                </div>
+                <span asp-validation-for="Rua" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Telefone1" class="control-label"></label>
-                <input asp-for="Telefone1" class="form-control" />
-                <span asp-validation-for="Telefone1" class="text-danger"></span>
+            <div class="col-md-5">
+                <label asp-for="Bairro" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-pin-map"></i></span>
+                    <input asp-for="Bairro" class="form-control" />
+                </div>
+                <span asp-validation-for="Bairro" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="Telefone2" class="control-label"></label>
-                <input asp-for="Telefone2" class="form-control" />
-                <span asp-validation-for="Telefone2" class="text-danger"></span>
+            <div class="col-md-5">
+                <label asp-for="Cidade" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-buildings"></i></span>
+                    <input asp-for="Cidade" class="form-control" />
+                </div>
+                <span asp-validation-for="Cidade" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="IdRestaurante" class="control-label"></label>
-                <select asp-for="IdRestaurante" class="form-select" asp-items="ViewBag.Restaurantes">
-                    <option value="">-- Selecione um Restaurante --</option>
-                </select>
-                <span asp-validation-for="IdRestaurante" class="text-danger"></span>
+            <div class="col-md-2">
+                <label asp-for="Estado" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-map"></i></span>
+                    <input asp-for="Estado" class="form-control" placeholder="UF" maxlength="2" />
+                </div>
+                <span asp-validation-for="Estado" class="text-danger small"></span>
             </div>
-
-            <div class="form-group">
-                <label asp-for="IdTipoFuncionario" class="control-label"></label>
-                <select asp-for="IdTipoFuncionario" class="form-select" asp-items="ViewBag.TipoFuncionarios">
-                    <option value="">-- Selecione um Tipo de Funcionário --</option>
-                </select>
-                <span asp-validation-for="IdTipoFuncionario" class="text-danger"></span>
+            <div class="col-12"><h3 class="sd-form-section">Contato</h3></div>
+            <div class="col-md-6">
+                <label asp-for="Telefone1" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                    <input asp-for="Telefone1" class="form-control" />
+                </div>
+                <span asp-validation-for="Telefone1" class="text-danger small"></span>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+            <div class="col-md-6">
+                <label asp-for="Telefone2" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-telephone-plus"></i></span>
+                    <input asp-for="Telefone2" class="form-control" />
+                </div>
+                <span asp-validation-for="Telefone2" class="text-danger small"></span>
             </div>
-        </form>
+        </div>
+                </div>
+                <div class="sd-form-actions">
+                    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Cadastrar</button>
+                </div>
+            </form>
+        </section>
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

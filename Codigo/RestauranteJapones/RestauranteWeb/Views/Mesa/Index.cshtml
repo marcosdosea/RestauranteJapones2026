@@ -1,64 +1,78 @@
 @model IEnumerable<RestauranteWeb.Models.MesaViewModel>
-
 @{
     ViewData["Title"] = "Mesas";
+    string Inicial(string texto) => string.IsNullOrWhiteSpace(texto) ? "?" : texto.Trim().Substring(0, 1).ToUpperInvariant();
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
     <div>
-        <h2 class="mb-0">Mesas</h2>
-        <small class="text-muted">Gestão de mesas cadastradas</small>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Mesas</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-grid"></i></span> Mesas</h1>
+        <p class="text-secondary mb-0">Gerencie as mesas e inicie atendimentos.</p>
     </div>
-    <a asp-action="Create" class="btn btn-primary">
-        + Nova Mesa
-    </a>
+    <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Nova mesa</a>
 </div>
 
-<div class="card shadow-sm border-0">
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="tabelaMesas" class="table table-striped table-hover align-middle w-100">
-                <thead class="table-light">
-                    <tr>
-                        <th>Identificação</th>
-                        <th>Restaurante</th>
-                        <th class="text-end" style="width: 210px;">Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model)
-                    {
-                        <tr>
-                            <td class="fw-semibold">@item.Identificacao</td>
-                            <td>@item.IdRestaurante</td>
-                            <td class="text-end">
-                                <a asp-controller="Atendimento" asp-action="Iniciar" asp-route-idMesa="@item.Id" class="btn btn-sm btn-outline-success">Iniciar atendimento</a>
-                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-warning">Editar</a>
-                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">Detalhes</a>
-                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Excluir</a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        $(document).ready(function () {
-            if ($.fn.DataTable) {
-                $('#tabelaMesas').DataTable({
-                    language: {
-                        url: '/lib/datatables.net/js/pt-BR.json'
-                    },
-                    order: [[0, 'asc']],
-                    columnDefs: [
-                        { orderable: false, targets: -1 }
-                    ]
-                });
-            }
-        });
-    </script>
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="alert alert-success d-flex align-items-center gap-2" role="status"><i class="bi bi-check-circle"></i> @successMessage</div>
 }
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="alert alert-danger d-flex align-items-center gap-2" role="alert"><i class="bi bi-exclamation-octagon"></i> @errorMessage</div>
+}
+
+<section class="card sd-list-card" aria-label="Lista de mesas">
+    <div class="sd-toolbar">
+        <div class="sd-search">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Buscar mesas..." aria-label="Buscar" data-sd-filter="#listaMesas" />
+        </div>
+        <span class="sd-count"><strong data-sd-visible>@Model.Count()</strong> de @Model.Count() registro(s)</span>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="sd-empty">
+            <i class="bi bi-grid"></i>
+            <p class="mb-3">Nenhum registro cadastrado ainda.</p>
+            <a asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> Cadastrar agora</a>
+        </div>
+    }
+    else
+    {
+
+        <div id="listaMesas" class="sd-tiles">
+            @foreach (var item in Model)
+            {
+                <article class="sd-tile" data-sd-item>
+                    <div class="sd-tile-top">
+                        <div class="sd-cell-main">
+                            <span class="sd-avatar"><i class="bi bi-grid-3x3-gap"></i></span>
+                            <div>
+                                <span class="sd-cell-title">@item.Identificacao</span>
+                                <span class="sd-cell-sub">Restaurante #@item.IdRestaurante</span>
+                            </div>
+                        </div>
+                        <div class="sd-actions">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="sd-icon-btn warn" title="Editar" aria-label="Editar"><i class="bi bi-pencil"></i></a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="sd-icon-btn danger" title="Excluir" aria-label="Excluir"><i class="bi bi-trash3"></i></a>
+                        </div>
+                    </div>
+                    <div class="sd-tile-actions">
+                        <a asp-controller="Atendimento" asp-action="Iniciar" asp-route-idMesa="@item.Id" class="btn btn-success btn-sm"><i class="bi bi-play-fill"></i> Iniciar atendimento</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sd-ghost btn-sm flex-grow-0" title="Detalhes"><i class="bi bi-eye"></i></a>
+                    </div>
+                </article>
+            }
+        </div>
+        <div class="sd-empty d-none" data-sd-noresult>
+            <i class="bi bi-search"></i>
+            <p class="mb-0">Nada encontrado para a busca.</p>
+        </div>
+    }
+</section>

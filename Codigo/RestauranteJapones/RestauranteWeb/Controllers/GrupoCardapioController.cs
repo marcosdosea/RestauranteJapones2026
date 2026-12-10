@@ -61,14 +61,18 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(GrupocardapioViewModel? grupocardapioViewModel)
         {
-            if (ModelState.IsValid && grupocardapioViewModel != null)
+            if (grupocardapioViewModel is null)
             {
-                Grupocardapio? grupocardapio = GrupoCardapioMapper.ToEntity(grupocardapioViewModel);
-                if (grupocardapio != null)
-                {
-                    grupoCardapioService.Create(grupocardapio);
-                }
+                return BadRequest();
             }
+
+            if (!ModelState.IsValid)
+            {
+                return View(grupocardapioViewModel);
+            }
+
+            Grupocardapio grupocardapio = GrupoCardapioMapper.ToEntity(grupocardapioViewModel);
+            grupoCardapioService.Create(grupocardapio);
             return RedirectToAction(nameof(Index));
         }
 
@@ -90,14 +94,18 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Edit(uint id, GrupocardapioViewModel? grupocardapioViewModel)
         {
-            if (ModelState.IsValid && grupocardapioViewModel != null)
+            if (grupocardapioViewModel is null)
             {
-                Grupocardapio? grupocardapio = GrupoCardapioMapper.ToEntity(grupocardapioViewModel);
-                if (grupocardapio != null)
-                {
-                    grupoCardapioService.Edit(grupocardapio);
-                }
+                return BadRequest();
             }
+
+            if (!ModelState.IsValid)
+            {
+                return View(grupocardapioViewModel);
+            }
+
+            Grupocardapio grupocardapio = GrupoCardapioMapper.ToEntity(grupocardapioViewModel);
+            grupoCardapioService.Edit(grupocardapio);
             return RedirectToAction(nameof(Index));
         }
 
@@ -119,7 +127,16 @@ namespace RestauranteWeb.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Delete(GrupocardapioViewModel grupocardapioViewModel)
         {
-            grupoCardapioService.Delete(grupocardapioViewModel.Id);
+            try
+            {
+                grupoCardapioService.Delete(grupocardapioViewModel.Id);
+            }
+            catch (InvalidOperationException exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+                return View(grupocardapioViewModel);
+            }
+
             return RedirectToAction(nameof(Index));
         }
     }

@@ -1,24 +1,45 @@
 @model RestauranteWeb.Models.GrupocardapioViewModel
-
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Detalhes do grupo do cardápio";
+    string Inicial(string texto) => string.IsNullOrWhiteSpace(texto) ? "?" : texto.Trim().Substring(0, 1).ToUpperInvariant();
 }
 
-<h1>Details</h1>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Grupos do Cardápio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Detalhes</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-collection"></i></span> Detalhes do grupo do cardápio</h1>
+        <p class="text-secondary mb-0">Informações completas do registro.</p>
+    </div>
 
-<div>
-    <h4>GrupocardapioViewModel</h4>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Nome)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Nome)
-        </dd>
+</div>
+
+<section class="card" aria-label="Detalhes do grupo do cardápio">
+    <div class="sd-detail-hero">
+        <span class="sd-avatar sd-avatar-lg">@Inicial(Model.Nome)</span>
+        <div class="flex-grow-1">
+            <h2>@Model.Nome</h2>
+            <p class="text-secondary mb-0">Código #@Model.Id</p>
+        </div>
+
+    </div>
+    <dl class="sd-fields">
+        <div class="sd-field">
+            <dt><i class="bi bi-hash"></i> @Html.DisplayNameFor(m => m.Id)</dt>
+            <dd>@Model.Id</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-fonts"></i> @Html.DisplayNameFor(m => m.Nome)</dt>
+            <dd>@Model.Nome</dd>
+        </div>
     </dl>
-</div>
-<div>
-    <a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
-    <a asp-action="Index">Back to List</a>
-</div>
+    <nav class="sd-form-actions" aria-label="Ações">
+        <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary"><i class="bi bi-pencil"></i> Editar</a>
+    </nav>
+</section>

@@ -1,41 +1,40 @@
 @model RestauranteWeb.Models.PedidoViewModel
-
 @{
-    ViewData["Title"] = "Excluir Pedido";
+    ViewData["Title"] = "Excluir pedido";
 }
 
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-7">
-        <div class="card shadow-sm border-danger">
-            <div class="card-header bg-danger text-white py-3">
-                <h4 class="mb-0">Confirmar exclusão</h4>
+<div class="row justify-content-center pt-4">
+    <div class="col-lg-6 col-xl-5">
+        <section class="card sd-danger-card" aria-labelledby="titulo-exclusao">
+            <div class="sd-danger-head">
+                <span class="sd-danger-icon"><i class="bi bi-exclamation-triangle"></i></span>
+                <h2 id="titulo-exclusao">Excluir pedido?</h2>
+                <p>Esta ação não pode ser desfeita. Confira os dados abaixo antes de confirmar.</p>
             </div>
-            <div class="card-body">
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
-
-                <p class="mb-3">Tens a certeza de que pretendes excluir este pedido?</p>
-
-                <dl class="row mb-0 bg-light p-3 rounded">
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Mesa)</dt>
-                    <dd class="col-sm-7 fw-semibold">@Model.Mesa</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.NomeGarcom)</dt>
-                    <dd class="col-sm-7">@Model.NomeGarcom</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.DataHoraSolicitacao)</dt>
-                    <dd class="col-sm-7">@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
-
-                    <dt class="col-sm-5 text-muted">@Html.DisplayNameFor(model => model.Status)</dt>
-                    <dd class="col-sm-7">@Model.StatusTexto</dd>
-                </dl>
-            </div>
-            <div class="card-footer bg-white">
-                <form asp-action="Delete" method="post" class="d-flex justify-content-between">
-                    <input type="hidden" asp-for="Id" />
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
-                    <button type="submit" class="btn btn-danger px-4">Excluir</button>
-                </form>
-            </div>
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger mx-4" role="alert"></div>
+            <dl class="sd-fields sd-danger-summary">
+        <div class="sd-field">
+            <dt><i class="bi bi-grid"></i> @Html.DisplayNameFor(m => m.Mesa)</dt>
+            <dd>@Model.Mesa</dd>
         </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-person"></i> @Html.DisplayNameFor(m => m.NomeGarcom)</dt>
+            <dd>@Model.NomeGarcom</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-clock"></i> @Html.DisplayNameFor(m => m.DataHoraSolicitacao)</dt>
+            <dd>@Model.DataHoraSolicitacao.ToString("dd/MM/yyyy HH:mm")</dd>
+        </div>
+        <div class="sd-field">
+            <dt><i class="bi bi-flag"></i> @Html.DisplayNameFor(m => m.Status)</dt>
+            <dd><span class="sd-pill @(Model.Status == "A" ? "sd-pill-success" : Model.Status == "C" ? "sd-pill-danger" : "sd-pill-warning")">@Model.StatusTexto</span></dd>
+        </div>
+            </dl>
+            <form asp-action="Delete" method="post" class="sd-form-actions">
+                <input type="hidden" asp-for="Id" />
+                <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Cancelar</a>
+                <button type="submit" class="btn btn-danger"><i class="bi bi-trash3"></i> Sim, excluir</button>
+            </form>
+        </section>
     </div>
 </div>

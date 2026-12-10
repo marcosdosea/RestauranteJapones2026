@@ -4,60 +4,104 @@
     ViewData["Title"] = "Registrar pagamento";
 }
 
-<h1>Registrar pagamento</h1>
-<hr />
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Atendimento" asp-action="Index">Atendimentos</a></li>
+                <li class="breadcrumb-item"><a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento">Mesa @Model.IdentificacaoMesa</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Pagamento</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-cash-coin"></i></span> Registrar pagamento</h1>
+        <p class="text-secondary mb-0">Lance o valor recebido e a forma de pagamento da conta.</p>
+    </div>
+</div>
 
-<div class="row">
-    <div class="col-md-6">
-
-        <section class="card mb-4">
-            <div class="card-header"><strong>Resumo da conta</strong></div>
+<div class="row g-4">
+    <div class="col-lg-6 col-xl-5">
+        <section class="card h-100" aria-labelledby="titulo-resumo-conta">
+            <div class="card-header d-flex justify-content-between align-items-center gap-2">
+                <h2 id="titulo-resumo-conta" class="h5 mb-0">Resumo da conta</h2>
+                <span class="sd-pill sd-pill-neutral"><i class="bi bi-grid"></i> Mesa @Model.IdentificacaoMesa</span>
+            </div>
             <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-6">Mesa</dt>
-                    <dd class="col-sm-6">@Model.IdentificacaoMesa</dd>
-
-                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalConta)</dt>
-                    <dd class="col-sm-6">@Model.TotalConta.ToString("C")</dd>
-
-                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalServico)</dt>
-                    <dd class="col-sm-6">@Model.TotalServico.ToString("C")</dd>
-
-                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalDesconto)</dt>
-                    <dd class="col-sm-6">@Model.TotalDesconto.ToString("C")</dd>
-
-                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalPago)</dt>
-                    <dd class="col-sm-6">@Model.TotalPago.ToString("C")</dd>
-
-                    <dt class="col-sm-6">Saldo restante</dt>
-                    <dd class="col-sm-6"><strong>@Model.SaldoRestante.ToString("C")</strong></dd>
-                </dl>
+                <div class="sd-summary-row">
+                    <span class="label">@Html.DisplayNameFor(m => m.TotalConta)</span>
+                    <span>@Model.TotalConta.ToString("C")</span>
+                </div>
+                <div class="sd-summary-row">
+                    <span class="label">@Html.DisplayNameFor(m => m.TotalServico)</span>
+                    <span>@Model.TotalServico.ToString("C")</span>
+                </div>
+                <div class="sd-summary-row">
+                    <span class="label">@Html.DisplayNameFor(m => m.TotalDesconto)</span>
+                    <span>@Model.TotalDesconto.ToString("C")</span>
+                </div>
+                <div class="sd-summary-row">
+                    <span class="label">@Html.DisplayNameFor(m => m.TotalPago)</span>
+                    <span>
+                        @if (Model.TotalPago > 0)
+                        {
+                            <span class="sd-pill sd-pill-success me-2">Pago</span>
+                        }
+                        @Model.TotalPago.ToString("C")
+                    </span>
+                </div>
+                <div class="sd-summary-row total">
+                    <span class="label">Saldo restante</span>
+                    <span class="fs-5">
+                        <span class="sd-pill @(Model.SaldoRestante > 0 ? "sd-pill-warning" : "sd-pill-success") me-2">@(Model.SaldoRestante > 0 ? "Em aberto" : "Quitado")</span>
+                        @Model.SaldoRestante.ToString("C")
+                    </span>
+                </div>
             </div>
         </section>
+    </div>
 
-        <form asp-action="Create" method="post">
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
-
-            <input type="hidden" asp-for="IdAtendimento" />
-
-            <div class="form-group mb-3">
-                <label asp-for="IdFormaPagamento" class="form-label">Forma de pagamento</label>
-                <select asp-for="IdFormaPagamento" asp-items="Model.FormasPagamento" class="form-select">
-                    <option value="">Selecione...</option>
-                </select>
-                <span asp-validation-for="IdFormaPagamento" class="text-danger"></span>
+    <div class="col-lg-6 col-xl-5">
+        <section class="card h-100" aria-labelledby="titulo-novo-pagamento">
+            <div class="sd-form-head">
+                <span class="sd-title-icon"><i class="bi bi-credit-card"></i></span>
+                <div>
+                    <h2 id="titulo-novo-pagamento">Novo pagamento</h2>
+                    <p>Informe como o cliente vai pagar.</p>
+                </div>
             </div>
+            <form asp-action="Create" method="post" class="d-flex flex-column flex-grow-1">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
 
-            <div class="form-group mb-3">
-                <label asp-for="Valor" class="form-label"></label>
-                <input asp-for="Valor" class="form-control" />
-                <span asp-validation-for="Valor" class="text-danger"></span>
-            </div>
+                    <input type="hidden" asp-for="IdAtendimento" />
 
-            <button type="submit" class="btn btn-primary">Registrar pagamento</button>
-            <a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento"
-               class="btn btn-outline-secondary">Voltar ao atendimento</a>
-        </form>
+                    <div class="mb-3">
+                        <label asp-for="IdFormaPagamento" class="form-label">Forma de pagamento</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-credit-card"></i></span>
+                            <select asp-for="IdFormaPagamento" asp-items="Model.FormasPagamento" class="form-select">
+                                <option value="">Selecione...</option>
+                            </select>
+                        </div>
+                        <span asp-validation-for="IdFormaPagamento" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-1">
+                        <label asp-for="Valor" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text">R$</span>
+                            <input asp-for="Valor" class="form-control" />
+                        </div>
+                        <span asp-validation-for="Valor" class="text-danger small"></span>
+                    </div>
+                </div>
+                <div class="sd-form-actions mt-auto">
+                    <a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento"
+                       class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar ao atendimento</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Registrar pagamento</button>
+                </div>
+            </form>
+        </section>
     </div>
 </div>
 

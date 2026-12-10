@@ -204,6 +204,11 @@ namespace RestauranteWeb.Controllers
 
         private static string ObterMensagemDePersistencia(Exception exception, string operacao)
         {
+            if (exception is InvalidOperationException invalidOperationException)
+            {
+                return invalidOperationException.Message;
+            }
+
             var causa = exception.GetBaseException();
             if (causa is MySql.Data.MySqlClient.MySqlException mySqlException)
             {

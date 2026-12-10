@@ -1,38 +1,62 @@
 @model RestauranteWeb.Models.FormaPagamentoViewModel
-
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Nova forma de pagamento";
 }
 
-<h1>Create</h1>
-
-<h4>FormaPagamentoViewModel</h4>
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-
-            <div class="form-group">
-                <label asp-for="Id" class="control-label"></label>
-                <input asp-for="Id" class="form-control" />
-                <span asp-validation-for="Id" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
-                <label asp-for="Nome" class="control-label"></label>
-                <input asp-for="Nome" class="form-control" />
-                <span asp-validation-for="Nome" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
-            </div>
-        </form>
+<div class="sd-page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item"><a asp-action="Index">Formas de Pagamento</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Novo</li>
+            </ol>
+        </nav>
+        <h1 class="sd-title h3 mb-1"><span class="sd-title-icon"><i class="bi bi-credit-card"></i></span> Nova forma de pagamento</h1>
+        <p class="text-secondary mb-0">Preencha os dados para cadastrar.</p>
     </div>
+
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
+<div class="row justify-content-center">
+    <div class="col-xl-5 col-lg-7">
+        <section class="card" aria-labelledby="titulo-formulario">
+            <div class="sd-form-head">
+                <span class="sd-title-icon"><i class="bi bi-credit-card"></i></span>
+                <div>
+                    <h2 id="titulo-formulario">Nova forma de pagamento</h2>
+                    <p>Preencha os dados para cadastrar.</p>
+                </div>
+            </div>
+            <form asp-action="Create" method="post">
+                <div class="card-body">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="row g-3">
+            <div class="col-12">
+                <label asp-for="Id" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-hash"></i></span>
+                    <input asp-for="Id" class="form-control" placeholder="Código" />
+                </div>
+                <span asp-validation-for="Id" class="text-danger small"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Nome" class="form-label"></label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-fonts"></i></span>
+                    <input asp-for="Nome" class="form-control" placeholder="Ex.: Pix, Cartão de crédito, Dinheiro" />
+                </div>
+                <span asp-validation-for="Nome" class="text-danger small"></span>
+            </div>
+        </div>
+                </div>
+                <div class="sd-form-actions">
+                    <a asp-action="Index" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Voltar</a>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> Cadastrar</button>
+                </div>
+            </form>
+        </section>
+    </div>
 </div>
 
 @section Scripts {

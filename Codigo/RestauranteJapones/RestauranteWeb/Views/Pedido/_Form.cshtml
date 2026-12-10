@@ -1,44 +1,52 @@
 @model RestauranteWeb.Models.PedidoViewModel
 
-<fieldset class="mb-3">
-    <legend class="visually-hidden">Atendimento do pedido</legend>
-    <label asp-for="IdAtendimento" class="form-label"></label>
-    <select asp-for="IdAtendimento" asp-items="ViewBag.IdAtendimento" class="form-select">
-        <option value="">-- Selecione um atendimento iniciado --</option>
-    </select>
-    <span asp-validation-for="IdAtendimento" class="text-danger small"></span>
-</fieldset>
-
-<fieldset class="mb-3">
-    <legend class="visually-hidden">Garçom responsável</legend>
-    <label asp-for="IdGarcom" class="form-label"></label>
-    <select asp-for="IdGarcom" asp-items="ViewBag.IdGarcom" class="form-select">
-        <option value="">-- Selecione um garçom --</option>
-    </select>
-    <span asp-validation-for="IdGarcom" class="text-danger small"></span>
-</fieldset>
-
-<fieldset class="mb-3">
-    <legend class="visually-hidden">Solicitação do pedido</legend>
-    <label asp-for="DataHoraSolicitacao" class="form-label"></label>
-    <input asp-for="DataHoraSolicitacao" class="form-control" type="datetime-local" />
-    <span asp-validation-for="DataHoraSolicitacao" class="text-danger small"></span>
-</fieldset>
-
-<fieldset class="mb-3">
-    <legend class="visually-hidden">Atendimento do pedido</legend>
-    <label asp-for="DaaHoraAtendimento" class="form-label"></label>
-    <input asp-for="DaaHoraAtendimento" class="form-control" type="datetime-local" />
-    <span asp-validation-for="DaaHoraAtendimento" class="text-danger small"></span>
-</fieldset>
-
-<fieldset class="mb-4">
-    <legend class="visually-hidden">Status do pedido</legend>
-    <label asp-for="Status" class="form-label"></label>
-    <select asp-for="Status" class="form-select">
-        <option value="S">Solicitado</option>
-        <option value="A">Atendido</option>
-        <option value="C">Cancelado</option>
-    </select>
-    <span asp-validation-for="Status" class="text-danger small"></span>
-</fieldset>
+    <div class="row g-3">
+        <div class="col-12">
+            <label asp-for="IdAtendimento" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-bell"></i></span>
+                <select asp-for="IdAtendimento" asp-items="ViewBag.IdAtendimento" class="form-select">
+                    <option value="">-- Selecione um atendimento iniciado --</option>
+                </select>
+            </div>
+            <span asp-validation-for="IdAtendimento" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="IdGarcom" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <select asp-for="IdGarcom" asp-items="ViewBag.IdGarcom" class="form-select">
+                    <option value="">-- Selecione um garçom --</option>
+                </select>
+            </div>
+            <span asp-validation-for="IdGarcom" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Status" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-flag"></i></span>
+                <select asp-for="Status" class="form-select">
+                    <option value="S">Solicitado</option>
+                    <option value="A">Atendido</option>
+                    <option value="C">Cancelado</option>
+                </select>
+            </div>
+            <span asp-validation-for="Status" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DataHoraSolicitacao" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                <input asp-for="DataHoraSolicitacao" class="form-control" type="datetime-local" />
+            </div>
+            <span asp-validation-for="DataHoraSolicitacao" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="DaaHoraAtendimento" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-clock-history"></i></span>
+                <input asp-for="DaaHoraAtendimento" class="form-control" type="datetime-local" />
+            </div>
+            <span asp-validation-for="DaaHoraAtendimento" class="text-danger small"></span>
+        </div>
+    </div>

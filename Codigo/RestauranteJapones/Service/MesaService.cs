@@ -41,6 +41,11 @@ namespace Core.Service
 
         public void Delete(int id)
         {
+            if (_context.Atendimentos.Any(atendimento => atendimento.IdMesa == (uint)id))
+            {
+                throw new InvalidOperationException("Não é possível excluir esta mesa porque há atendimentos vinculados a ela.");
+            }
+
             var mesa = _context.Mesas.Find(id);
             if (mesa is not null)
             {

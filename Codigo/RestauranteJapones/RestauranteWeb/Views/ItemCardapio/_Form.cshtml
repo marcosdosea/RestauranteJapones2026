@@ -1,25 +1,67 @@
 @model RestauranteWeb.Models.ItemCardapioViewModel
-<fieldset class="row">
-    <legend class="visually-hidden">Dados do item do cardápio</legend>
-    <p class="col-md-8 form-group mb-3"><label asp-for="Nome" class="control-label"></label><input asp-for="Nome" class="form-control" /><span asp-validation-for="Nome" class="text-danger"></span></p>
-    <p class="col-md-4 form-group mb-3"><label asp-for="Preco" class="control-label"></label><input asp-for="Preco" class="form-control" /><span asp-validation-for="Preco" class="text-danger"></span></p>
-    <p class="col-md-6 form-group mb-3"><label asp-for="IdRestaurante" class="control-label"></label><select asp-for="IdRestaurante" asp-items="ViewBag.IdRestaurante" class="form-select"><option value="">Selecione</option></select><span asp-validation-for="IdRestaurante" class="text-danger"></span></p>
-    <p class="col-md-6 form-group mb-3"><label asp-for="IdGrupoCardapio" class="control-label"></label><select asp-for="IdGrupoCardapio" asp-items="ViewBag.IdGrupoCardapio" class="form-select"><option value="">Selecione</option></select><span asp-validation-for="IdGrupoCardapio" class="text-danger"></span></p>
-    <p class="col-md-12 form-group mb-3"><label asp-for="Detalhes" class="control-label"></label><textarea asp-for="Detalhes" class="form-control"></textarea><span asp-validation-for="Detalhes" class="text-danger"></span></p>
-    <p class="col-md-6 form-group mb-3">
-        <label asp-for="Ativo" class="control-label"></label>
-        <select asp-for="Ativo" class="form-select">
-            <option value="1">Sim</option>
-            <option value="0">Não</option>
-        </select>
-        <span asp-validation-for="Ativo" class="text-danger"></span>
-    </p>
-    <p class="col-md-6 form-group mb-3">
-        <label asp-for="Disponivel" class="control-label"></label>
-        <select asp-for="Disponivel" class="form-select">
-            <option value="1">Sim</option>
-            <option value="0">Não</option>
-        </select>
-        <span asp-validation-for="Disponivel" class="text-danger"></span>
-    </p>
-</fieldset>
+
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label asp-for="Nome" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-cup-hot"></i></span>
+                <input asp-for="Nome" class="form-control" />
+            </div>
+            <span asp-validation-for="Nome" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Preco" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-cash-coin"></i></span>
+                <input asp-for="Preco" class="form-control" placeholder="0,00" />
+            </div>
+            <span asp-validation-for="Preco" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="IdRestaurante" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-shop"></i></span>
+                <select asp-for="IdRestaurante" asp-items="ViewBag.IdRestaurante" class="form-select">
+                    <option value="">Selecione</option>
+                </select>
+            </div>
+            <span asp-validation-for="IdRestaurante" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="IdGrupoCardapio" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-collection"></i></span>
+                <select asp-for="IdGrupoCardapio" asp-items="ViewBag.IdGrupoCardapio" class="form-select">
+                    <option value="">Selecione</option>
+                </select>
+            </div>
+            <span asp-validation-for="IdGrupoCardapio" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Detalhes" class="form-label"></label>
+            <textarea asp-for="Detalhes" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Detalhes" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Ativo" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+                <select asp-for="Ativo" class="form-select">
+                    <option value="1">Sim</option>
+                    <option value="0">Não</option>
+                </select>
+            </div>
+            <span asp-validation-for="Ativo" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Disponivel" class="form-label"></label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-check2-circle"></i></span>
+                <select asp-for="Disponivel" class="form-select">
+                    <option value="1">Sim</option>
+                    <option value="0">Não</option>
+                </select>
+            </div>
+            <span asp-validation-for="Disponivel" class="text-danger small"></span>
+        </div>
+    </div>
