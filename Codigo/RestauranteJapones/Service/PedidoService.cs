@@ -73,12 +73,29 @@ namespace Service
         /// <param name="id">Id do pedido.</param>
         public void Delete(int id)
         {
-            var pedido = context.Pedidos.Find((uint)id);
-            if (pedido is not null)
+            var pedido = context.Pedidos
+                .Include(p => p.Pedidoitemcardapios)
+                .FirstOrDefault(p => p.Id == (uint)id);
+
+            if (pedido is null)
+                return;
+
+            var atendimento = context.Atendimentos
+                .Include(a => a.Pagamentos)
+                .FirstOrDefault(a => a.Id == pedido.IdAtendimento);
+
+            if (atendimento is null ||
+                atendimento.Status != StatusAtendimentoIniciado ||
+                atendimento.Pagamentos.Any())
             {
-                context.Pedidos.Remove(pedido);
-                context.SaveChanges();
+                throw new InvalidOperationException(
+                    "Não é possível excluir pedidos de atendimentos finalizados ou com pagamentos registrados.");
             }
+
+            context.Pedidoitemcardapios.RemoveRange(pedido.Pedidoitemcardapios);
+            context.Pedidos.Remove(pedido);
+
+            context.SaveChanges();
         }
 
         /// <summary>
@@ -99,6 +116,7 @@ namespace Service
         public IEnumerable<Pedido> GetAll()
         {
             return ConsultaComRelacionamentos()
+                .Where(pedido => pedido.IdAtendimentoNavigation.Status == StatusAtendimentoIniciado)
                 .OrderByDescending(pedido => pedido.DataHoraSolicitacao)
                 .ToList();
         }

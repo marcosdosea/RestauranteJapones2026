@@ -88,9 +88,16 @@ else
 
 <nav class="d-flex gap-2" aria-label="Ações do atendimento">
     <a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
-    <form asp-action="Finalizar" asp-route-id="@Model.Id" method="post">
-        <button type="submit" class="btn btn-success">Finalizar atendimento</button>
-    </form>
+    <a asp-controller="Pagamento"
+       asp-action="Create"
+       asp-route-idAtendimento="@Model.Id"
+       class="btn btn-primary">
+        Registrar pagamento
+    </a>
+    <a asp-action="Finalizar" asp-route-id="@Model.Id"
+       class="btn btn-success">
+        Finalizar atendimento
+    </a>
     <form asp-action="Cancelar" asp-route-id="@Model.Id" method="post">
         <button type="submit" class="btn btn-outline-danger">Cancelar atendimento</button>
     </form>

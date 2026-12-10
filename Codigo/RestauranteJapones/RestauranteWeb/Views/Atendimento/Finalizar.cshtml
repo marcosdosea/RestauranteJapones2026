@@ -58,7 +58,7 @@
 
 @if (Model.Status == "I")
 {
-    @if (Model.Total > 0 && Model.SaldoRestante > 0)
+    @if (Model.SaldoRestante > 0)
     {
         <div class="alert alert-warning alert-dismissible fade show" role="alert">
             <strong>Atenção!</strong> O atendimento ainda possui saldo a pagar de @Model.SaldoRestante.ToString("C"). Registre o pagamento antes de finalizar.
@@ -69,6 +69,12 @@
             <input type="hidden" asp-for="Id" />
             <button type="submit" class="btn btn-success" disabled>Finalizar Atendimento</button>
             <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Voltar e registrar pagamento</a>
+            <a asp-controller="Pagamento"
+               asp-action="Create"
+               asp-route-idAtendimento="@Model.Id"
+               class="btn btn-primary">
+                Registrar pagamento
+            </a>
         </form>
     }
     else

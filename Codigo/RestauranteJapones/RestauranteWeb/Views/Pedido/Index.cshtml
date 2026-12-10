@@ -18,8 +18,10 @@
         <h2 class="mb-0">Pedidos</h2>
         <small class="text-muted">Pedidos da mesa após o início do atendimento</small>
     </div>
-    <a asp-action="Create" class="btn btn-primary">
-        + Novo Pedido
+    <a asp-controller="Atendimento"
+       asp-action="Index"
+       class="btn btn-primary">
+        Selecionar atendimento
     </a>
 </div>
 
@@ -59,18 +61,22 @@
 
 @section Scripts {
     <script>
-        $(document).ready(function () {
-            if ($.fn.DataTable) {
-                $('#tabelaPedidos').DataTable({
-                    language: {
-                        url: '/lib/datatables.net/js/pt-BR.json'
-                    },
-                    order: [[0, 'desc']],
-                    columnDefs: [
-                        { orderable: false, targets: -1 }
-                    ]
-                });
-            }
-        });
+        const jQueryInstance = Reflect.get(window, 'jQuery');
+
+        if (typeof jQueryInstance === 'function') {
+            jQueryInstance(document).ready(function () {
+                if (jQueryInstance.fn.DataTable) {
+                    jQueryInstance('#tabelaPedidos').DataTable({
+                        language: {
+                            url: '/lib/datatables.net/js/pt-BR.json'
+                        },
+                        order: [[0, 'desc']],
+                        columnDefs: [
+                            { orderable: false, targets: -1 }
+                        ]
+                    });
+                }
+            });
+        }
     </script>
 }

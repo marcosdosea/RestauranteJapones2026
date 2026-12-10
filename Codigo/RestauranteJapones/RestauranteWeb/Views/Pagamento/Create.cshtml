@@ -1,0 +1,85 @@
+@model RestauranteWeb.Models.PagamentoViewModel
+
+@{
+    ViewData["Title"] = "Registrar pagamento";
+}
+
+<h1>Registrar pagamento</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <section class="card mb-4">
+            <div class="card-header"><strong>Resumo da conta</strong></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-6">Mesa</dt>
+                    <dd class="col-sm-6">@Model.IdentificacaoMesa</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalConta)</dt>
+                    <dd class="col-sm-6">@Model.TotalConta.ToString("C")</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalServico)</dt>
+                    <dd class="col-sm-6">@Model.TotalServico.ToString("C")</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalDesconto)</dt>
+                    <dd class="col-sm-6">@Model.TotalDesconto.ToString("C")</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(m => m.TotalPago)</dt>
+                    <dd class="col-sm-6">@Model.TotalPago.ToString("C")</dd>
+
+                    <dt class="col-sm-6">Saldo restante</dt>
+                    <dd class="col-sm-6"><strong>@Model.SaldoRestante.ToString("C")</strong></dd>
+                </dl>
+            </div>
+        </section>
+
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <input type="hidden" asp-for="IdAtendimento" />
+
+            <div class="form-group mb-3">
+                <label asp-for="IdFormaPagamento" class="form-label">Forma de pagamento</label>
+                <select asp-for="IdFormaPagamento" asp-items="Model.FormasPagamento" class="form-select">
+                    <option value="">Selecione...</option>
+                </select>
+                <span asp-validation-for="IdFormaPagamento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="Valor" class="form-label"></label>
+                <input asp-for="Valor" class="form-control" />
+                <span asp-validation-for="Valor" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Registrar pagamento</button>
+            <a asp-controller="Atendimento" asp-action="Details" asp-route-id="@Model.IdAtendimento"
+               class="btn btn-outline-secondary">Voltar ao atendimento</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        window.jQuery.validator.methods.number = function (value, element) {
+            return this.optional(element) ||
+                /^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d+)?$/.test(value);
+        };
+
+        window.jQuery.validator.methods.range = function (value, element, param) {
+            if (this.optional(element)) return true;
+
+            const parsePtBr = value =>
+                Number(String(value).replace(/\./g, '').replace(',', '.'));
+
+            const numero = parsePtBr(value);
+
+            return numero >= parsePtBr(param[0]) &&
+                numero <= parsePtBr(param[1]);
+        };
+    </script>
+}

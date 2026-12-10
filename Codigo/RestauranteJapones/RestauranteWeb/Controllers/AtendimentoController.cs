@@ -131,9 +131,7 @@ namespace RestauranteWeb.Controllers
                 if (!itens.Any())
                 {
                     ModelState.AddModelError(string.Empty, "Selecione pelo menos um item com quantidade maior que zero.");
-                    model.Id = id;
-                    CarregarListas(model);
-                    return View(nameof(Details), model);
+                    return RecarregarDetails(id, model);
                 }
 
                 atendimentoService.AdicionarPedido(id, model.IdGarcom, itens);
@@ -146,17 +144,13 @@ namespace RestauranteWeb.Controllers
             {
                 logger.LogWarning(exception, "Erro de operação ao registrar pedido: {Message}", exception.Message);
                 ModelState.AddModelError(string.Empty, exception.Message);
-                model.Id = id;
-                CarregarListas(model);
-                return View(nameof(Details), model);
+                return RecarregarDetails(id, model);
             }
             catch (Exception exception)
             {
                 logger.LogError(exception, "Erro ao registrar pedido no atendimento {AtendimentoId}.", id);
                 ModelState.AddModelError(string.Empty, "Não foi possível registrar o pedido. Tente novamente.");
-                model.Id = id;
-                CarregarListas(model);
-                return View(nameof(Details), model);
+                return RecarregarDetails(id, model);
             }
         }
 
@@ -241,6 +235,29 @@ namespace RestauranteWeb.Controllers
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        private IActionResult RecarregarDetails(int id, AtendimentoViewModel model)
+        {
+            var atendimento = atendimentoService.Get(id);
+
+            if (atendimento is null)
+                return RedirectToAction(nameof(Index));
+
+            var dados = ToViewModel(atendimento);
+
+            model.Id = dados.Id;
+            model.Mesa = dados.Mesa;
+            model.DataHoraInicio = dados.DataHoraInicio;
+            model.DataHoraFim = dados.DataHoraFim;
+            model.Status = dados.Status;
+            model.Total = dados.Total;
+            model.TotalPago = dados.TotalPago;
+            model.Pedidos = dados.Pedidos;
+
+            CarregarListas(model);
+
+            return View(nameof(Details), model);
         }
 
         private void CarregarListas(AtendimentoViewModel model)
@@ -329,7 +346,7 @@ namespace RestauranteWeb.Controllers
                 DataHoraInicio = atendimento.DataHoraInicio,
                 DataHoraFim = atendimento.DataHoraFim,
                 Status = atendimento.Status,
-                Total = totalConta,
+                Total = totalConta + atendimento.TotalServico - atendimento.TotalDesconto,
                 TotalPago = atendimento.Pagamentos?.Sum(p => p.Valor) ?? 0m,
                 Pedidos = pedidosViewModels
             };

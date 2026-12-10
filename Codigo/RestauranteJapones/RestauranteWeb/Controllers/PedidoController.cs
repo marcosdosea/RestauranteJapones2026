@@ -60,44 +60,14 @@ namespace RestauranteWeb.Controllers
 
         public ActionResult Create()
         {
-            CarregarListas();
-            var agora = DateTime.Now;
-            return View(new PedidoViewModel
-            {
-                DataHoraSolicitacao = agora,
-                DaaHoraAtendimento = agora,
-                Status = "S"
-            });
+            return RedirectToAction("Index", "Atendimento");
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(PedidoViewModel pedidoViewModel)
         {
-            if (!ModelState.IsValid || !AtendimentoAceitaPedido(pedidoViewModel))
-            {
-                CarregarListas(pedidoViewModel.IdAtendimento, pedidoViewModel.IdGarcom);
-                return View(pedidoViewModel);
-            }
-
-            try
-            {
-                pedidoService.Create(PedidoMapper.ToEntity(pedidoViewModel));
-                TempData["SuccessMessage"] = "Pedido cadastrado com sucesso.";
-                return RedirectToAction(nameof(Index));
-            }
-            catch (InvalidOperationException exception)
-            {
-                ModelState.AddModelError(nameof(PedidoViewModel.IdAtendimento), exception.Message);
-                CarregarListas(pedidoViewModel.IdAtendimento, pedidoViewModel.IdGarcom);
-                return View(pedidoViewModel);
-            }
-            catch (Exception exception)
-            {
-                AdicionarErroDePersistencia(exception, "cadastrar", pedidoViewModel);
-                CarregarListas(pedidoViewModel.IdAtendimento, pedidoViewModel.IdGarcom);
-                return View(pedidoViewModel);
-            }
+            return RedirectToAction("Index", "Atendimento");
         }
 
         public ActionResult Edit(int id)
@@ -216,6 +186,7 @@ namespace RestauranteWeb.Controllers
 
                 ViewBag.IdAtendimento = new SelectList(atendimentos, "Id", "Descricao", atendimentoSelecionado);
             }
+
             catch (Exception exception)
             {
                 logger.LogError(exception, "Erro ao carregar os atendimentos.");
