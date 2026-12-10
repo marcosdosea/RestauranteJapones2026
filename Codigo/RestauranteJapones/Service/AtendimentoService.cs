@@ -177,7 +177,9 @@ namespace Service
                     .ThenInclude(pedido => pedido.IdGarcomNavigation)
                 .Include(atendimento => atendimento.Pedidos)
                     .ThenInclude(pedido => pedido.Pedidoitemcardapios)
-                        .ThenInclude(item => item.IdItemCardapioNavigation);
+                        .ThenInclude(item => item.IdItemCardapioNavigation)
+                .Include(atendimento => atendimento.Pagamentos)
+                        .ThenInclude(pagamento => pagamento.IdFormaPagamentoNavigation);
         }
     }
 }

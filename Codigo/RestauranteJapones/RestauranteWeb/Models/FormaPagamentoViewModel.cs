@@ -5,7 +5,7 @@ namespace RestauranteWeb.Models
     public class FormaPagamentoViewModel
     {
         [Display(Name = "Código")]
-        [Required(ErrorMessage = "O código da forma de pagamento é obrigatório")]
+        [Range(1u, uint.MaxValue, ErrorMessage = "O código da forma de pagamento deve ser maior que zero")]
         public uint Id { get; set; }
 
         [Required(ErrorMessage = "Campo requerido")]

@@ -7,7 +7,7 @@
 <section class="row col-md-4" aria-labelledby="titulo-cadastro-restaurante">
 <h2 id="titulo-cadastro-restaurante" class="visually-hidden">Dados do restaurante</h2>
 <form asp-action="Create">
-    <p asp-validation-summary="ModelOnly" class="text-danger"></p>
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
     <partial name="_Form" model="Model" />
     <input type="submit" value="Create" class="btn btn-primary" />
     <a asp-action="Index">Back to List</a>
